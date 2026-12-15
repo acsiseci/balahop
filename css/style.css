@@ -125,3 +125,4 @@ body.home #say{top:auto;bottom:20px}
 .isteps .ic{width:44px;height:44px;border-radius:12px;background:#fff;display:grid;place-items:center;flex:none}
 .isteps .ic img{border-radius:8px}
 .ibig{display:block;width:100%;margin-top:14px;height:56px;border-radius:28px;background:var(--o);color:#fff;font-weight:800;font-size:20px;box-shadow:0 4px 0 #0002}
+.inote{font-size:15px;opacity:.85;margin-top:12px!important}

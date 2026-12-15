@@ -2,6 +2,8 @@
 const ua = navigator.userAgent;
 const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const isAndroid = /Android/i.test(ua);
+const inApp = /Instagram|FBAN|FBAV|FB_IAB|WhatsApp|Line\/|Twitter|TikTok|musical_ly|Snapchat|LinkedInApp|Pinterest/i.test(ua);
+const iosBrowser = /CriOS/.test(ua) ? 'Chrome' : /EdgiOS/.test(ua) ? 'Edge' : /FxiOS/.test(ua) ? 'Firefox' : /OPiOS|OPT\//.test(ua) ? 'Opera' : 'Safari';
 const standalone = () => matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches || navigator.standalone === true;
 let installEvt = null;
 
@@ -15,10 +17,20 @@ const dotsIc = '<svg width="26" height="26" viewBox="0 0 24 24" aria-label="Men�
 
 function installBody() {
   if (installEvt) return `<p>Balahop telefonunda ya da tabletinde bir uygulama gibi açılsın. Simgesi ana ekrana gelir, internet olmadan da oynanır.</p><button class="ibig" id="idoit">Şimdi yükle</button>`;
-  if (isIOS) return `<p>iPhone veya iPad'de ana ekrana eklemek için:</p><ol class="isteps">
+  if (inApp) return `<p>Şu an bir uygulamanın içindeki tarayıcıdasın (Instagram, WhatsApp gibi). Buradan ana ekrana eklenemiyor.</p><ol class="isteps">
+    <li><span class="ic">${dotsIc}</span><span>Sağ üstteki <b>⋯</b> menüsüne dokun ve <b>Tarayıcıda aç</b>'ı seç${isIOS ? ' (Safari veya Chrome)' : ''}.</span></li>
+    <li><span class="ic">${plusIc}</span><span>Açılan sayfada <b>Telefona ekle</b> düğmesine tekrar bas.</span></li></ol>
+    <button class="ibig" id="icopy">Bağlantıyı kopyala</button>`;
+  if (isIOS && iosBrowser === 'Safari') return `<p>iPhone veya iPad'de ana ekrana eklemek için:</p><ol class="isteps">
     <li><span class="ic">${shareIc}</span><span>Safari'nin altındaki (iPad'de üstteki) <b>Paylaş</b> düğmesine dokun.</span></li>
-    <li><span class="ic">${plusIc}</span><span>Listeyi biraz kaydırıp <b>Ana Ekrana Ekle</b>'ye dokun.</span></li>
-    <li><span class="ic"><img src="/icons/icon-192.png" width="30" height="30" alt=""></span><span>Sağ üstteki <b>Ekle</b>'ye dokun. Balahop simgesi ana ekrana gelir.</span></li></ol>`;
+    <li><span class="ic">${plusIc}</span><span>Listeyi aşağı kaydırıp <b>Ana Ekrana Ekle</b>'ye dokun.</span></li>
+    <li><span class="ic"><img src="/icons/icon-192.png" width="30" height="30" alt=""></span><span>Sağ üstteki <b>Ekle</b>'ye dokun. Balahop simgesi ana ekrana gelir.</span></li></ol>
+    <p class="inote">Listede yoksa en alttaki <b>Eylemleri Düzenle</b>'den ekleyebilirsin.</p>`;
+  if (isIOS) return `<p>iPhone'da ${iosBrowser} ile ana ekrana eklemek için:</p><ol class="isteps">
+    <li><span class="ic">${shareIc}</span><span>${iosBrowser === 'Chrome' ? 'Adres çubuğunun <b>sağındaki Paylaş</b> simgesine dokun.' : iosBrowser === 'Firefox' ? 'Alttaki <b>≡ menüye</b> dokun, sonra <b>Paylaş</b>\'ı seç.' : 'Menüden ya da adres çubuğundan <b>Paylaş</b>\'a dokun.'}</span></li>
+    <li><span class="ic">${plusIc}</span><span>Açılan listeyi aşağı kaydırıp <b>Ana Ekrana Ekle</b>'ye dokun.</span></li>
+    <li><span class="ic"><img src="/icons/icon-192.png" width="30" height="30" alt=""></span><span>Sağ üstteki <b>Ekle</b>'ye dokun. Balahop simgesi ana ekrana gelir.</span></li></ol>
+    <p class="inote">"Ana Ekrana Ekle" görünmüyorsa listenin en altındaki <b>Eylemleri Düzenle</b>'ye dokunup ekle. Bu özellik iOS 16.4 ve sonrasında çalışır; olmazsa sayfayı Safari'de açıp aynı adımları izle.</p>`;
   if (isAndroid) return `<p>Android'de ana ekrana eklemek için:</p><ol class="isteps">
     <li><span class="ic">${dotsIc}</span><span>Tarayıcının sağ üstündeki <b>menü</b> düğmesine dokun.</span></li>
     <li><span class="ic">${plusIc}</span><span><b>Ana ekrana ekle</b> ya da <b>Uygulamayı yükle</b>'yi seç.</span></li>
@@ -30,6 +42,11 @@ function openInstall() {
   hideBanner();
   $('#ibody').innerHTML = installBody();
   $('#instm').classList.remove('hide');
+  const cp = $('#icopy');
+  if (cp) cp.onclick = async () => {
+    try { await navigator.clipboard.writeText(location.origin + '/'); cp.textContent = 'Kopyalandı! Tarayıcıya yapıştır'; }
+    catch (e) { cp.textContent = location.host; }
+  };
   const b = $('#idoit');
   if (b) b.onclick = async () => {
     if (!installEvt) return;
@@ -53,7 +70,7 @@ if (standalone()) {
 } else {
   let seen = false;
   try { seen = localStorage.getItem('balahop-ekle-kapat') === '1'; } catch (e) {}
-  if (!seen && (isIOS || isAndroid)) setTimeout(() => {
+  if (!seen && (isIOS || isAndroid || inApp)) setTimeout(() => {
     if (document.body.classList.contains('home')) $('#ibar').classList.remove('hide');
   }, 4000);
 }
