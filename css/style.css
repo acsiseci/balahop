@@ -222,3 +222,17 @@ body.story .masc{display:none}
 .arm-up{transform-box:fill-box;transform-origin:50% 0;transform:rotate(-160deg)}
 @media(prefers-reduced-motion:reduce){.bob,.sway,.wave-hi,.twk,.spin,.drift,.sea,.zz,.flap,.wag,.glow,.glowbox{animation:none}}
 @media(max-width:430px){header{flex-wrap:nowrap;gap:8px}.pill{font-size:0;gap:0;padding:0 10px}.av,.round,.inst{flex:none}}
+.hop{animation:hop .6s ease-in-out infinite alternate}
+@keyframes hop{to{transform:translateY(-40px)}}
+.toss{animation:toss 1.4s ease-in-out infinite}
+@keyframes toss{50%{transform:translateY(-200px)}}
+.pass{animation:pass 3s ease-in-out infinite}
+@keyframes pass{0%,100%{transform:translate(400px,560px)}33%{transform:translate(800px,560px)}66%{transform:translate(1200px,560px)}16%,50%,83%{transform:translate(var(--px,800px),300px)}}
+.scrub{animation:scrub .3s ease-in-out infinite alternate}
+@keyframes scrub{to{transform:translate(60px,-10px)}}
+.tilt{animation:tilt 1.5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:0 100%}
+@keyframes tilt{to{transform:rotate(25deg)}}
+.rain{animation:rainD 1s linear infinite}
+@keyframes rainD{from{transform:translateY(-20px);opacity:0}30%{opacity:1}to{transform:translateY(80px);opacity:0}}
+.grow{animation:grow 2.5s ease-out var(--d,0s) both;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes grow{from{transform:scale(0)}}

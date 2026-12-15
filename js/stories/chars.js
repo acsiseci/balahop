@@ -104,3 +104,38 @@ const tower=()=>`<rect x="-80" y="-420" width="160" height="420" fill="#b8a7d9"/
 const apple=()=>FR[0].svg.replace('<svg','<svg x="-50" y="-100" width="100" height="100"');
 const coin=()=>`<circle r="20" fill="#ffc93c" stroke="#e0a800" stroke-width="5"/><text y="8" text-anchor="middle" font-size="22" font-weight="800" fill="#e0a800" font-family="Baloo 2,sans-serif">₺</text>`;
 const heart=()=>`<path d="M0 30C-30 8-40-6-40-20c0-12 10-20 20-20 9 0 16 6 20 12 4-6 11-12 20-12 10 0 20 8 20 20 0 14-10 28-40 50z" fill="#ff4d8d"/>`;
+
+/* --- eğitici masallar için ek karakterler --- */
+function critter(head,c,feet){
+ return `${shd(55)}<ellipse cx="-30" cy="-8" rx="20" ry="10" fill="${feet||c}"/><ellipse cx="30" cy="-8" rx="20" ry="10" fill="${feet||c}"/>
+ <ellipse cx="0" cy="-58" rx="54" ry="56" fill="${c}"/><ellipse cx="0" cy="-46" rx="30" ry="32" fill="#fff" opacity=".35"/>
+ <g transform="translate(-60 -205) scale(1.2)">${strip(head)}</g>`;
+}
+const duckC=()=>critter(AN[3].svg,'#ffd93b','#ff8c1a');
+const frogC=()=>critter(AN[5].svg,'#5cc24a');
+const catC=()=>critter(AN[0].svg,'#ffad5a');
+const sheepC=()=>`${shd(70)}${[[-50,-70],[-20,-100],[20,-100],[50,-70],[30,-40],[-30,-40],[0,-60]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="38" fill="#fff" stroke="#e2dcef" stroke-width="3"/>`).join('')}<rect x="-40" y="-30" width="18" height="30" rx="8" fill="#5b4f6e"/><rect x="22" y="-30" width="18" height="30" rx="8" fill="#5b4f6e"/><g transform="translate(-75 -215) scale(1.1)">${strip(AN[4].svg)}</g>`;
+function bala(m='smile'){
+ const mouth={smile:`<path d="M42 68q8 8 16 0" stroke="${INK}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
+  sad:`<path d="M42 72q8-7 16 0" stroke="${INK}" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M34 58q-3 8 0 10q3-2 0-10z" fill="#5ab0e8"/>`,
+  teeth:`<path d="M36 64q14 16 28 0z" fill="#fff" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><path d="M45 64v6M55 64v6" stroke="#ddd" stroke-width="2"/>`}[m];
+ return `${shd(50)}<rect x="-34" y="-50" width="18" height="46" rx="9" fill="#ffb020"/><rect x="16" y="-50" width="18" height="46" rx="9" fill="#ffb020"/><ellipse cx="-26" cy="-6" rx="18" ry="9" fill="#ff7a2f"/><ellipse cx="26" cy="-6" rx="18" ry="9" fill="#ff7a2f"/>
+ <g transform="translate(-100 -230) scale(2)">${strip(pofi).replace(/<path d="M42 68q8 8 16 0"[^>]*\/>/,mouth)}</g>`;
+}
+const owl=()=>`${shd(50)}<ellipse cx="0" cy="-70" rx="56" ry="70" fill="#a0622d"/><ellipse cx="0" cy="-52" rx="34" ry="44" fill="#f2d3b3"/><path d="M-50 -120l-6-36 30 20zM50 -120l6-36-30 20z" fill="#7a4a22"/><circle cx="-22" cy="-100" r="20" fill="#fff"/><circle cx="22" cy="-100" r="20" fill="#fff"/>${eye(-20,-98,10)}${eye(24,-98,10)}<path d="M-8 -82l8 14 8-14z" fill="#ffb020"/>`;
+const turtle=()=>`${shd(90)}<ellipse cx="-50" cy="-12" rx="16" ry="12" fill="#8fd14f"/><ellipse cx="50" cy="-12" rx="16" ry="12" fill="#8fd14f"/><circle cx="100" cy="-50" r="30" fill="#8fd14f"/>${eye(108,-56,6)}<path d="M100 -38q8 6 16 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-90 -14q0-90 90-90t90 90z" fill="#4f9e33"/>${[[-40,-50],[0,-74],[40,-50],[0,-34]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="16" fill="#6cc04a"/>`).join('')}`;
+const moon=()=>`<circle r="90" fill="#fff6c2"/><circle cx="-30" cy="-30" r="14" fill="#f2e7a0"/><circle cx="34" cy="30" r="10" fill="#f2e7a0"/>${eye(-26,0,9)}${eye(26,0,9)}<path d="M-20 30q20 16 40 0" stroke="${INK}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+const star=(x,y,s=1,d=0)=>`<g transform="translate(${x} ${y}) scale(${s})"><path class="twk" style="animation-delay:${d}s" d="M0 -30l9 19 21 3-15 15 4 21-19-10-19 10 4-21-15-15 21-3z" fill="#ffe066"/></g>`;
+const ball=()=>`<circle cx="0" cy="-40" r="40" fill="#e8343a"/><path d="M-40 -40q40 22 80 0" stroke="#fff" stroke-width="8" fill="none"/><ellipse cx="-14" cy="-58" rx="10" ry="6" fill="#fff" opacity=".5"/>`;
+const candy=c=>`<path d="M-30 0l-34-24v48z" fill="${c}"/><path d="M30 0l34-24v48z" fill="${c}"/><circle r="32" fill="${c}"/><path d="M-18 -18l36 36" stroke="#fff" stroke-width="7" opacity=".6"/>`;
+const brush=()=>`<rect x="-10" y="-10" width="200" height="22" rx="11" fill="#3d6bff"/><rect x="150" y="-34" width="50" height="26" rx="4" fill="#fff" stroke="#cfe0ff" stroke-width="3"/>${[156,168,180,192].map(x=>`<rect x="${x}" y="-46" width="6" height="14" rx="3" fill="#7cc3f5"/>`).join('')}`;
+const germ=c=>`<path d="M0 -40q20-10 26 10q24 0 16 22q16 16-6 26q0 22-24 14q-16 16-28-2q-22 4-18-18q-18-14 2-28q-4-22 18-20q6-14 14-4z" fill="${c}"/>${eye(-10,-12,7)}${eye(12,-12,7)}<path d="M-20 -24l12 6M22 -24l-12 6" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/><path d="M-8 8q8-6 16 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+const bubble=(x,y,r,d)=>`<circle class="rise" style="--d:${d}s" cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#bfe6ff" stroke-width="3" opacity=".9"/>`;
+const bed=()=>`${shd(200)}<rect x="-200" y="-150" width="30" height="150" rx="10" fill="#a0622d"/><rect x="170" y="-110" width="30" height="110" rx="10" fill="#a0622d"/><rect x="-190" y="-90" width="380" height="50" rx="16" fill="#ffd9ec"/><path d="M-120 -96q120-40 300 0v40h-300z" fill="#b07cff"/>${[[-60,-80],[0,-90],[60,-84],[120,-80]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6" fill="#ffe066"/>`).join('')}<ellipse cx="-150" cy="-104" rx="44" ry="22" fill="#fff"/>`;
+const seed=()=>`<ellipse cx="0" cy="-12" rx="14" ry="10" fill="#a0622d"/>`;
+const mound=()=>`<ellipse cx="0" cy="0" rx="90" ry="26" fill="#8a5a35"/>`;
+const sprout=()=>`<path d="M0 0v-70" stroke="#4f9e33" stroke-width="8"/><ellipse cx="-22" cy="-66" rx="24" ry="12" fill="#6cc04a" transform="rotate(-30 -22 -66)"/><ellipse cx="22" cy="-76" rx="24" ry="12" fill="#6cc04a" transform="rotate(30 22 -76)"/>`;
+const flower=()=>`<path d="M0 0v-220" stroke="#4f9e33" stroke-width="12"/><ellipse cx="-40" cy="-90" rx="40" ry="16" fill="#6cc04a" transform="rotate(-30 -40 -90)"/><ellipse cx="40" cy="-130" rx="40" ry="16" fill="#6cc04a" transform="rotate(30 40 -130)"/>${Array.from({length:8},(_,i)=>`<ellipse cx="0" cy="-275" rx="22" ry="44" fill="#ffd23f" transform="rotate(${i*45} 0 -230)"/>`).join('')}<circle cx="0" cy="-230" r="36" fill="#ff8c1a"/>${eye(-12,-236,6)}${eye(12,-236,6)}<path d="M-10 -218q10 8 20 0" stroke="${INK}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+const can=()=>`<path d="M-50 -90h90v90h-90z" fill="#3d9be0"/><path d="M40 -70l70-40v16l-60 44z" fill="#3d9be0"/><path d="M-50 -70q-40 0-40 30t40 30" stroke="#3d9be0" stroke-width="12" fill="none"/>`;
+const drops=(x,y,d=0)=>`<g transform="translate(${x} ${y})">${[[0,0],[30,20],[-24,30],[10,50]].map(([a,b],i)=>`<path class="rain" style="animation-delay:${d+i*.25}s" d="M${a} ${b}q-8 14 0 18q8-4 0-18z" fill="#5ab0e8"/>`).join('')}</g>`;
+const firefly=(x,y,d)=>`<circle class="twk" style="animation-delay:${d}s" cx="${x}" cy="${y}" r="9" fill="#fff59a"/>`;
