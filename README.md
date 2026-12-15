@@ -49,7 +49,7 @@ Scriptler sırayla yüklenir ve ortak kapsamı paylaşır; sıra `index.html` i�
 
 ## Seslendirme
 
-Yönergeler ElevenLabs ile **bir kez** mp3'e çevrilip `audio/` klasöründe saklanır; oyun sırasında hiçbir API çağrısı yapılmaz. `audio/index.json` hangi cümlenin hangi dosyada olduğunu tutar. Bir cümlenin mp3'ü yoksa tarayıcının Türkçe sesi yedek olarak okur. Ses: Jessica, model: `eleven_multilingual_v2`.
+Yönergeler ElevenLabs ile **bir kez** mp3'e çevrilip `audio/` klasöründe saklanır; oyun sırasında hiçbir API çağrısı yapılmaz. `audio/index.json` hangi cümlenin hangi dosyada olduğunu tutar. Bir cümlenin mp3'ü yoksa tarayıcının Türkçe sesi yedek olarak okur. Ses: Aylin (ElevenLabs Voice Library), model: `eleven_multilingual_v2`.
 
 Yeni cümle eklediğinde ya da bir cümleyi değiştirdiğinde:
 

@@ -7,7 +7,7 @@ import phrases from './phrases.mjs';
 
 const KEY = process.env.ELEVENLABS_API_KEY;
 if (!KEY) { console.error('ELEVENLABS_API_KEY tanımlı değil'); process.exit(1); }
-const VOICE = { name: process.env.VOICE_NAME || 'Jessica', id: process.env.VOICE_ID || 'cgSgspJ2msm6clMCkdW9' };
+const VOICE = { name: process.env.VOICE_NAME || 'Aylin', id: process.env.VOICE_ID || 'hlUWkpYImm6GeTddXpJF' };
 const MODEL = 'eleven_multilingual_v2';
 const SETTINGS = { stability: 0.45, similarity_boost: 0.8, style: 0.35, use_speaker_boost: true };
 const dir = new URL('../audio/', import.meta.url);
