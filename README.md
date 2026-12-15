@@ -17,7 +17,7 @@
 
 ## Çocuklar için tasarım kuralları
 
-- Okuma gerekmez: her yönerge Türkçe sesli okunur (tarayıcının `speechSynthesis` sesi). Maskota (Pofi) dokununca yönerge tekrarlanır.
+- Okuma gerekmez: her yönerge Türkçe sesli okunur (tarayıcının `speechSynthesis` sesi). Maskota (Bala) dokununca yönerge tekrarlanır.
 - Büyük dokunma alanları, hareketli el ipucu.
 - Yanlış seçimde ceza yok: kart hafifçe sallanır, doğru cevap tekrar söylenir.
 - Her oyun konfeti ve "Aferin!" ile biter.

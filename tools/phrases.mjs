@@ -8,7 +8,7 @@ const low = s => s.toLocaleLowerCase('tr-TR');
 
 const P = [
   // genel
-  'Merhaba! Ben Pofi. Hadi bir oyun seç!', 'Ses açık!', 'Aferin sana! Harika oldu!',
+  'Merhaba! Ben Bala. Hadi bir oyun seç!', 'Ses açık!', 'Aferin sana! Harika oldu!',
   'Balahop ana ekrana eklendi!',
   'Süper!', 'Aferin!', 'Harika!', 'Bravo!', 'Çok güzel!', 'Bir!', 'İki!', 'Üç!',
   // pasta
