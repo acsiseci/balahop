@@ -1,6 +1,6 @@
 :root{--p:#7a3ff0;--p2:#9468ff;--pd:#5a24c4;--pl:#f1e6ff;--o:#ff7a2f;--y:#ffd23f;--ink:#2b1a4f;color-scheme:light}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
+html,body{height:100%;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
 body{margin:0;font:17px/1.4 'Baloo 2',system-ui,sans-serif;color:#fff;background:var(--p);overflow-x:clip;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 button{font:inherit;border:0;cursor:pointer;color:inherit;background:none;padding:0}
 button:focus-visible{outline:4px solid var(--y);outline-offset:3px}
