@@ -242,3 +242,44 @@ body.story .masc{display:none}
 .st-story .sbar{position:relative;flex-wrap:wrap;justify-content:center;background:#2b1a4f;padding:14px 16px max(16px,env(safe-area-inset-bottom));gap:10px 22px}
 .st-story .cap{flex-basis:100%;order:-1;text-align:center;font-size:clamp(17px,4.6vw,24px);text-shadow:none}
 }
+
+/* Giydir Beni */
+.st-dress{background:#ffe0ef}
+.kidbox{position:absolute;left:6%;top:90px;bottom:4%;width:min(46vw,calc((100vh - 110px) * .5))}
+.kidbox svg{width:100%;height:100%}
+.pc{cursor:pointer}
+.pc.put{animation:popS .5s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:center}
+.pc.sel{animation:selp .8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes selp{to{transform:scale(1.06)}}
+.tray{position:absolute;right:4%;top:120px;bottom:5%;width:min(40vw,380px);display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:center}
+.ti{aspect-ratio:1;background:#fff;border-radius:26px;box-shadow:0 6px 0 #f2a8c9;display:grid;place-items:center;padding:12%}
+.ti svg{width:100%;height:100%}
+.ti.used{visibility:hidden}
+.tray.pal{grid-template-columns:repeat(2,1fr);gap:14px}
+.sw{aspect-ratio:1;border-radius:50%;border:7px solid #fff;box-shadow:0 5px 0 #0002;max-width:110px;justify-self:center;width:100%}
+.sw:active{transform:scale(.9)}
+@media(orientation:portrait){.kidbox{left:50%;transform:translateX(-50%);top:150px;bottom:auto;height:calc(100% - 150px - 32vw);width:auto;aspect-ratio:1/2}.tray{left:3%;right:3%;top:auto;bottom:3%;width:auto;grid-template-columns:repeat(4,1fr)}.tray.pal{grid-template-columns:repeat(7,1fr);gap:6px}.sw{border-width:4px}}
+/* Dişleri Fırçala */
+.st-brush{background:#d6f0ff}
+.an.shiny{box-shadow:0 7px 0 #ffd23f;background:#fffbe0;position:relative}
+.badge{position:absolute;top:6%;right:8%;font-size:clamp(22px,4vmin,36px);color:#ffb020}
+.bhead{position:absolute;left:50%;top:max(170px,22%);transform:translateX(-50%);width:min(26vmin,170px);background:#fff;border-radius:50%;padding:2%;box-shadow:0 6px 0 #9fd0f0}
+.bhead svg{width:100%}
+.brushes{position:absolute;left:3%;right:3%;bottom:8%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.br{background:#fff;border-radius:22px;padding:14px 10px;box-shadow:0 5px 0 #9fd0f0}
+.br svg{width:100%;height:auto;display:block}
+@media(orientation:portrait){.brushes{left:50%;transform:translateX(-50%);width:min(86vw,440px);grid-template-columns:1fr;gap:10px;bottom:4%}.br{padding:6px 18px}.br svg{max-height:9vh}}
+.pbrush{position:absolute;left:50%;top:32%;transform:translateX(-50%);width:min(80vw,560px)}
+.pbrush svg,.ptube svg{width:100%}
+.ptube{position:absolute;left:50%;top:58%;transform:translateX(-60%);width:min(60vw,380px)}
+.ptube.squeeze svg{animation:sqz .5s}
+@keyframes sqz{50%{transform:scaleY(.7)}}
+.mouthbox{position:absolute;left:50%;top:calc(50% + 40px);transform:translate(-50%,-50%);width:min(84vw,calc(100vh - 200px))}
+.mouthbox svg{width:100%}
+.spot{transition:opacity .3s}
+.spot.gone{opacity:0}
+.bcur{position:absolute;left:0;top:0;width:min(46vw,300px);pointer-events:none;opacity:0;z-index:6;transform-origin:0 0}
+.bcur svg{width:100%}
+.st-brush{touch-action:none}
+.foam{position:absolute;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid #bfe6ff;pointer-events:none;animation:foam .9s ease-out forwards}
+@keyframes foam{to{transform:translate(var(--x,10px),-60px) scale(1.6);opacity:0}}

@@ -8,7 +8,7 @@ function clr(){timers.forEach(clearTimeout);timers=[];clearInterval(iv);iv=null;
 function open(id){
  clr();cur=id;done=0;
  document.body.classList.remove('home');$('#home').classList.add('hide');$('#win').classList.add('hide');$('#game').classList.remove('hide');
- const s=st();s.innerHTML='';s.className='st-'+id;ac();G[id](s);dots();window.scrollTo(0,0);
+ const s=st();s.innerHTML='';s.className='st-'+id;s.onpointerdown=s.onpointermove=s.onpointerup=s.onpointercancel=null;ac();G[id](s);dots();window.scrollTo(0,0);
 }
 function exit(){
  clr();stopVO();try{speechSynthesis.cancel()}catch(e){}

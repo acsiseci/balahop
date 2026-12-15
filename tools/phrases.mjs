@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const art = readFileSync(new URL('../js/art.js', import.meta.url), 'utf8');
-const { FR, AN, SH } = vm.runInNewContext(art + ';({FR,AN,SH})');
+const { FR, AN, SH, COLS } = vm.runInNewContext(art + ';({FR,AN,SH,COLS})');
 const low = s => s.toLocaleLowerCase('tr-TR');
 
 const P = [
@@ -41,6 +41,15 @@ P.push('Büyük olanı bul!', 'Küçük olanı bul!', 'Evet! Bu büyük!', 'Evet
 // gölgeyi bul
 for (const x of [...AN, ...FR]) P.push(`${x.g} gölgesini bul!`);
 P.push('Evet! Buldun!', 'Bu başka bir gölge. Tekrar bak!');
+// giydir beni
+P.push('Hadi çocuğu giydirelim! Bir kıyafete dokun.', 'Şapkayı taktık!', 'Tişörtü giydik!', 'Pantolonu giydik!', 'Ayakkabıları giydik!',
+  'Harika! Şimdi renkleri değiştirelim. Önce bir kıyafete, sonra bir renge dokun.', 'Şapka', 'Tişört', 'Pantolon', 'Ayakkabılar');
+for (const c of COLS) for (const k of ['şapka', 'tişört', 'pantolon', 'ayakkabılar']) P.push(`${c.n} ${k}!`);
+// dişleri fırçala
+P.push('Kimin dişlerini fırçalayalım? Bir hayvan seç!', 'Başka bir hayvan seç ya da geri tuşuyla çık.', 'Bu hayvanın dişleri zaten parlıyor!',
+  'Şimdi diş macununu sür! Tüpe dokun.', 'Hadi fırçala! Fırçayı dişlerin üstünde gezdir.', 'Pırıl pırıl dişler! Aferin!', 'Bütün hayvanların dişleri pırıl pırıl! Aferin sana!');
+for (const a of AN) P.push(`${a.g} dişlerini fırçalayalım! Bir diş fırçası seç.`);
+for (const i of [0, 2, 3, 5, 6]) P.push(`${COLS[i].n} diş fırçası!`);
 
 export default [...new Set(P)];
 

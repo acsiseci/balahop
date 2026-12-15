@@ -56,3 +56,33 @@ art.size=`<svg class="art" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid s
 art.shadow=`<svg class="art" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice"><rect width="300" height="200" fill="#d6ccff"/><circle cx="40" cy="170" r="80" fill="#c4b6ff"/><g transform="translate(30 40) scale(1.2)">${AN[0].svg.replace(/<\/?svg[^>]*>/g,'')}</g><g transform="translate(160 40) scale(1.2)" opacity=".8">${sil(AN[0].svg).replace(/<\/?svg[^>]*>/g,'')}</g></svg>`;
 art.num=`<svg class="art" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice"><rect width="300" height="200" fill="#bfe6ff"/><ellipse cx="60" cy="40" rx="40" ry="13" fill="#fff"/><rect y="150" width="300" height="50" fill="#8fd16a"/><rect y="146" width="300" height="8" fill="#8a5a35"/><g transform="translate(6 64)">${wagon('#3d6bff',AN[3].svg).replace(/<\/?svg[^>]*>/g,'')}</g><g transform="translate(96 64)">${wagon('#ffd23f',AN[1].svg).replace(/<\/?svg[^>]*>/g,'')}</g><g transform="translate(186 64)">${loco.replace(/<\/?svg[^>]*>/g,'')}</g></svg>`;
 art.shp=`<svg class="art" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice"><rect width="300" height="200" fill="#b9e4ff"/>${[[10,50,0,'#ff8c1a'],[105,20,3,'#ffd23f'],[200,50,4,'#ff4d6d'],[60,110,2,'#6cc04a'],[160,110,1,'#8e44d9']].map(([x,y,i,c])=>`<g transform="translate(${x} ${y}) scale(.8)">${shape(SH[i],c).replace(/<\/?svg[^>]*>/g,'')}</g>`).join('')}</svg>`;
+const COLS=[{n:'Kırmızı',c:'#e8343a'},{n:'Sarı',c:'#ffd21f'},{n:'Mavi',c:'#3d6bff'},{n:'Yeşil',c:'#6cc04a'},{n:'Turuncu',c:'#ff8c1a'},{n:'Mor',c:'#8e44d9'},{n:'Pembe',c:'#ff8fb5'}];
+/* giydirme oyunu: çocuk ve kıyafetler (viewBox 0 0 200 400) */
+const KSK='#f2c094';
+const PIECE={
+ hat:c=>`<path d="M50 64q50-66 100 0z" fill="${c}"/><path d="M98 60h66q4 12-10 14h-56z" fill="${c}"/><path d="M50 64q50-66 100 0" fill="none" stroke="#0002" stroke-width="4"/><circle cx="100" cy="16" r="7" fill="#fff"/>`,
+ shirt:c=>`<path d="M58 124q42-16 84 0l34 34-20 24-16-14v96H60v-96l-16 14-20-24z" fill="${c}"/><path d="M84 120q16 14 32 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="190" r="14" fill="#fff" opacity=".45"/>`,
+ pants:c=>`<path d="M60 262h80l4 98h-36l-8-74-8 74H56z" fill="${c}"/><rect x="60" y="262" width="80" height="12" fill="#0002"/>`,
+ shoes:c=>`<path d="M58 352h38q6 0 6 10v12H44q0-22 14-22z" fill="${c}"/><path d="M142 352h-38q-6 0-6 10v12h56q0-22-14-22z" fill="${c}"/><path d="M44 370h58M98 370h56" stroke="#fff" stroke-width="5"/>`
+};
+const PVB={hat:'40 0 130 80',shirt:'20 110 160 175',pants:'50 255 100 110',shoes:'40 345 120 35'};
+function kidSVG(worn,col,sel){
+ const pc=p=>worn[p]?`<g data-p="${p}" class="pc ${sel===p?'sel':''} ${worn[p]===2?'put':''}">${PIECE[p](col[p])}</g>`:'';
+ return `<svg viewBox="0 0 200 400"><ellipse cx="100" cy="378" rx="70" ry="10" fill="#0002"/>
+ <rect x="40" y="130" width="22" height="104" rx="11" fill="${KSK}"/><rect x="138" y="130" width="22" height="104" rx="11" fill="${KSK}"/>
+ <rect x="72" y="266" width="24" height="100" rx="12" fill="${KSK}"/><rect x="104" y="266" width="24" height="100" rx="12" fill="${KSK}"/>
+ <ellipse cx="80" cy="368" rx="18" ry="8" fill="${KSK}"/><ellipse cx="120" cy="368" rx="18" ry="8" fill="${KSK}"/>
+ <rect x="64" y="122" width="72" height="150" rx="20" fill="#fff"/><rect x="62" y="250" width="76" height="34" rx="8" fill="#cfe6ff"/>
+ <rect x="90" y="106" width="20" height="22" fill="${KSK}"/>
+ <path d="M50 70q0-56 50-56t50 56q-6-26-50-28q-44 2-50 28z" fill="#6b3e1f"/>
+ <circle cx="100" cy="74" r="44" fill="${KSK}"/><path d="M58 66q4-40 42-42q38 2 42 42q-12-20-42-22q-30 2-42 22z" fill="#6b3e1f"/>
+ <circle cx="56" cy="78" r="9" fill="${KSK}"/><circle cx="144" cy="78" r="9" fill="${KSK}"/>
+ ${eye(84,78,6)}${eye(116,78,6)}<circle cx="72" cy="94" r="6" fill="#ff8fa3" opacity=".6"/><circle cx="128" cy="94" r="6" fill="#ff8fa3" opacity=".6"/>
+ <path d="M90 96q10 10 20 0" stroke="#2b1a4f" stroke-width="4" fill="none" stroke-linecap="round"/>
+ ${pc('pants')}${pc('shirt')}${pc('shoes')}${pc('hat')}</svg>`;
+}
+art.dress=`<svg class="art" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice"><rect width="300" height="200" fill="#ffe0ef"/><circle cx="250" cy="40" r="60" fill="#fff0f6"/>${COLS.map((c,i)=>`<circle cx="${30+i*36}" cy="180" r="12" fill="${c.c}"/>`).join('')}<g transform="translate(100 -4) scale(.45)">${kidSVG({hat:1,shirt:1,pants:1,shoes:1},{hat:'#e8343a',shirt:'#3d6bff',pants:'#ffd21f',shoes:'#6cc04a'}).replace(/<\/?svg[^>]*>/g,'')}</g></svg>`;
+/* diş fırçalama oyunu */
+const tbrush=(c,paste)=>`<svg viewBox="-14 -70 230 96"><rect x="-10" y="-10" width="200" height="24" rx="12" fill="${c}"/><rect x="0" y="-4" width="120" height="6" rx="3" fill="#fff" opacity=".4"/><rect x="146" y="-36" width="56" height="28" rx="5" fill="#fff" stroke="#d6dbe6" stroke-width="3"/>${[152,164,176,188].map(x=>`<rect x="${x}" y="-50" width="7" height="16" rx="3" fill="#bfe6ff"/>`).join('')}${paste?'<path d="M148 -52q8-14 16 0t16 0t16 0" stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M148 -52q8-14 16 0t16 0t16 0" stroke="#5ab0e8" stroke-width="4" fill="none" stroke-linecap="round"/>':''}</svg>`;
+const tube=`<svg viewBox="0 0 240 110"><path d="M10 20h150l34 22v26l-34 22H10q-6-35 0-70z" fill="#fff" stroke="#3d6bff" stroke-width="5" stroke-linejoin="round"/><path d="M10 20q-8 35 0 70" stroke="#3d6bff" stroke-width="10"/><rect x="194" y="40" width="34" height="30" rx="6" fill="#3d6bff"/><path d="M40 55q30-20 60 0t60 0" stroke="#5ab0e8" stroke-width="10" fill="none" stroke-linecap="round"/></svg>`;
+art.brush=`<svg class="art" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice"><rect width="300" height="200" fill="#d6f0ff"/>${[[40,40,14],[250,150,18],[220,40,10],[70,160,12]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/>`).join('')}<g transform="translate(70 30) scale(1.4)">${AN[0].svg.replace(/<\/?svg[^>]*>/g,'')}</g><g transform="translate(150 150) rotate(-25) scale(.6)">${tbrush('#ff4d8d',1).replace(/<\/?svg[^>]*>/g,'')}</g></svg>`;
