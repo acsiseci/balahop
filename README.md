@@ -10,6 +10,10 @@
 | Balon Patlat | 1'den 10'a sayma | `js/games/balloons.js` |
 | Renkli Sepetler | Renkler, meyve adları | `js/games/colors.js` |
 | Hayvanları Bul | Hayvan adları ve sesleri | `js/games/animals.js` |
+| Sayı Treni | 1-5 arası sayma | `js/games/train.js` |
+| Şekil Avı | Daire, kare, üçgen, yıldız, kalp | `js/games/shapes.js` |
+| Büyük mü Küçük mü? | Boyut karşılaştırma | `js/games/size.js` |
+| Gölgeyi Bul | Görsel eşleştirme | `js/games/shadow.js` |
 
 ## Çocuklar için tasarım kuralları
 

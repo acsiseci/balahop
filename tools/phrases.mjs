@@ -3,13 +3,13 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const art = readFileSync(new URL('../js/art.js', import.meta.url), 'utf8');
-const { FR, AN } = vm.runInNewContext(art + ';({FR,AN})');
+const { FR, AN, SH } = vm.runInNewContext(art + ';({FR,AN,SH})');
 const low = s => s.toLocaleLowerCase('tr-TR');
 
 const P = [
   // genel
   'Merhaba! Ben Pofi. Hadi bir oyun seç!', 'Ses açık!', 'Aferin sana! Harika oldu!',
-  'Balahop ana ekrana eklendi!', 'Sayı Treni çok yakında geliyor!', 'Şekil Avı çok yakında geliyor!',
+  'Balahop ana ekrana eklendi!',
   'Süper!', 'Aferin!', 'Harika!', 'Bravo!', 'Çok güzel!', 'Bir!', 'İki!', 'Üç!',
   // pasta
   'Sütü dökelim! Bir bardak süt.', 'İki yumurta ekleyelim!', 'Şimdi un ekleyelim!', 'Biraz da şeker!',
@@ -27,5 +27,19 @@ for (const f of FR) {
 }
 // hayvanlar
 for (const a of AN) P.push(`${a.n} nerede? ${a.s}`, `Evet! ${a.n}! ${a.s}`, `Bu ${low(a.n)}. ${a.s}`);
+
+// sayı treni
+P.push('Çuf çuf! Sayı treni geldi!', 'Trende kaç vagon var?', 'Bir daha sayalım!');
+for (const n of ['Bir', 'İki', 'Üç', 'Dört', 'Beş']) P.push(n, `Evet! ${n} vagon!`);
+// şekil avı
+for (const t of SH) {
+  P.push(`${t.a} bul!`, `Evet! Bu bir ${low(t.n)}!`);
+  for (const x of SH) if (x !== t) P.push(`Bu bir ${low(x.n)}. ${t.a} bul!`);
+}
+// büyük mü küçük mü
+P.push('Büyük olanı bul!', 'Küçük olanı bul!', 'Evet! Bu büyük!', 'Evet! Bu küçük!', 'Bu büyük. Küçük olanı bul!', 'Bu küçük. Büyük olanı bul!');
+// gölgeyi bul
+for (const x of [...AN, ...FR]) P.push(`${x.g} gölgesini bul!`);
+P.push('Evet! Buldun!', 'Bu başka bir gölge. Tekrar bak!');
 
 export default [...new Set(P)];

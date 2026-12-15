@@ -126,3 +126,38 @@ body.home #say{top:auto;bottom:20px}
 .isteps .ic img{border-radius:8px}
 .ibig{display:block;width:100%;margin-top:14px;height:56px;border-radius:28px;background:var(--o);color:#fff;font-weight:800;font-size:20px;box-shadow:0 4px 0 #0002}
 .inote{font-size:15px;opacity:.85;margin-top:12px!important}
+
+/* Sayı Treni */
+.st-num{background:#bfe6ff}
+.grass2{position:absolute;left:0;right:0;bottom:0;height:42%;background:#8fd16a}
+.rail{position:absolute;left:0;right:0;bottom:calc(42% - 8px);height:16px;background:repeating-linear-gradient(90deg,#8a5a35 0 14px,transparent 14px 34px),linear-gradient(#6b4a2f 0 5px,transparent 5px 11px,#6b4a2f 11px)}
+.train{position:absolute;left:50%;bottom:calc(42% + 2px);transform:translateX(-50%);display:flex;align-items:flex-end;gap:2px;transition:transform 1.3s ease-in}
+.train.in{animation:trin 1.2s ease-out}
+@keyframes trin{from{transform:translateX(-150vw)}}
+.train.go{transform:translateX(150vw)}
+.wag{width:clamp(64px,13vw,130px)}
+.loco{width:clamp(80px,16vw,160px)}
+.nums{position:absolute;left:0;right:0;bottom:6%;display:flex;justify-content:center;gap:clamp(14px,4vw,40px)}
+.nb{width:min(22vmin,130px);aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;align-content:center;box-shadow:0 7px 0 #5ea32e;color:var(--ink)}
+.nb b{font-size:min(10vmin,60px);line-height:1}
+.nb span{display:flex;gap:3px;justify-content:center;flex-wrap:wrap;max-width:80%}
+.nb i{width:9px;height:9px;border-radius:50%;background:var(--o)}
+.nb.ok{background:var(--y)}
+/* Şekil Avı */
+.st-shp{background:#b9e4ff}
+.st-shp .an{box-shadow:0 7px 0 #7ab8e0}
+/* Büyük mü Küçük mü */
+.st-size{background:#ffd9a8}
+.floor{position:absolute;left:0;right:0;bottom:0;height:24%;background:#f4a86a}
+.szrow{position:absolute;left:0;right:0;bottom:16%;display:flex;justify-content:center;align-items:flex-end;gap:clamp(20px,8vw,90px);padding:0 12px}
+.szb{background:#fff;border-radius:30px;box-shadow:0 7px 0 #e08a4a;padding:3%}
+.szb.b{width:min(42vw,52vh,340px)}
+.szb.k{width:min(18vw,22vh,140px)}
+.szb svg{width:100%}
+/* Gölgeyi Bul */
+.st-shadow{background:#d6ccff}
+.st-shadow .fruit{box-shadow:0 8px 0 #a796f0}
+.shd{width:min(27vmin,200px);aspect-ratio:1;background:#fff;border-radius:28px;box-shadow:0 7px 0 #a796f0;padding:7%}
+.shd svg{width:100%;filter:brightness(0);opacity:.75;transition:filter .4s,opacity .4s}
+.shd.lit svg{filter:none;opacity:1}
+.wag svg,.loco svg,.fruit svg,.nb svg{width:100%}

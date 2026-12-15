@@ -1,11 +1,12 @@
 // Balahop service worker: uygulamayı çevrimdışı da açar.
 // Dosyalarda değişiklik yaptığında VERSION'ı bir artır.
-const VERSION = 'balahop-v4';
+const VERSION = 'balahop-v5';
 const SHELL = [
   '/', '/index.html', '/css/style.css', '/manifest.webmanifest', '/icon.svg',
   '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png',
   '/js/util.js', '/js/art.js', '/js/audio.js', '/js/home.js', '/js/shell.js',
   '/js/games/cake.js', '/js/games/balloons.js', '/js/games/colors.js', '/js/games/animals.js',
+  '/js/games/train.js', '/js/games/shapes.js', '/js/games/size.js', '/js/games/shadow.js',
   '/js/install.js', '/js/main.js'
 ];
 
