@@ -1,6 +1,6 @@
 // Balahop service worker: uygulamayı çevrimdışı da açar.
 // Dosyalarda değişiklik yaptığında VERSION'ı bir artır.
-const VERSION = 'balahop-v2';
+const VERSION = 'balahop-v3';
 const SHELL = [
   '/', '/index.html', '/css/style.css', '/manifest.webmanifest', '/icon.svg',
   '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png',
@@ -10,7 +10,18 @@ const SHELL = [
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then(async c => {
+    await c.addAll(SHELL);
+    // hazır seslendirmeleri de önbelleğe al (internetsiz oynansın)
+    try {
+      const r = await fetch('/audio/index.json');
+      if (r.ok) {
+        await c.put('/audio/index.json', r.clone());
+        const { files } = await r.json();
+        await c.addAll([...new Set(Object.values(files))].map(f => '/audio/' + f));
+      }
+    } catch (err) {}
+  }).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {

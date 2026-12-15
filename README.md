@@ -47,6 +47,18 @@ icons/                Uygulama simgeleri (PNG)
 
 Scriptler sırayla yüklenir ve ortak kapsamı paylaşır; sıra `index.html` içinde.
 
+## Seslendirme
+
+Yönergeler ElevenLabs ile **bir kez** mp3'e çevrilip `audio/` klasöründe saklanır; oyun sırasında hiçbir API çağrısı yapılmaz. `audio/index.json` hangi cümlenin hangi dosyada olduğunu tutar. Bir cümlenin mp3'ü yoksa tarayıcının Türkçe sesi yedek olarak okur. Ses: Jessica, model: `eleven_multilingual_v2`.
+
+Yeni cümle eklediğinde ya da bir cümleyi değiştirdiğinde:
+
+1. Cümleyi `tools/phrases.mjs` listesine ekle (oyundaki `say('...')` metniyle birebir aynı olmalı).
+2. `ELEVENLABS_API_KEY=... node tools/generate-audio.mjs` çalıştır. Yalnız yeni cümleler üretilir, kullanılmayan dosyalar silinir.
+3. `sw.js` içindeki `VERSION`'ı artır.
+
+API anahtarını hiçbir dosyaya yazma, yalnız komut satırında ortam değişkeni olarak ver.
+
 ## Telefona ekleme (PWA)
 
 Site telefona uygulama gibi eklenebilir. Android'de "Telefona ekle" düğmesi doğrudan yükleme penceresini açar. iPhone ve iPad'de bu pencere olmadığı için Paylaş → Ana Ekrana Ekle adımları gösterilir. Telefonda ilk ziyaretten birkaç saniye sonra altta bir hatırlatma çıkar, kapatılınca bir daha gösterilmez.

@@ -7,7 +7,7 @@ G.ani=s=>{
   if(busy)return;const a=order[done],x=AN.find(z=>z.n===el.dataset.n);
   el.classList.remove('bnc','wig');void el.offsetWidth;
   if(x===a){busy=true;el.classList.add('bnc');sfx.ok();say(`Evet! ${a.n}! ${a.s}`);step();later(()=>done<total?ask():win(),2000)}
-  else{el.classList.add('wig');sfx.no();say(`Bu ${x.n.toLowerCase()}. ${x.s}`)}
+  else{el.classList.add('wig');sfx.no();say(`Bu ${x.n.toLocaleLowerCase('tr-TR')}. ${x.s}`)}
  });
  ask();
 };

@@ -11,7 +11,7 @@ function open(id){
  const s=st();s.innerHTML='';s.className='st-'+id;ac();G[id](s);dots();window.scrollTo(0,0);
 }
 function exit(){
- clr();try{speechSynthesis.cancel()}catch(e){}
+ clr();stopVO();try{speechSynthesis.cancel()}catch(e){}
  $('#game').classList.add('hide');$('#win').classList.add('hide');$('#home').classList.remove('hide');$('#say').classList.add('hide');document.body.classList.add('home');
 }
 function win(){busy=true;sfx.win();say('Aferin sana! Harika oldu!');confetti();later(()=>$('#win').classList.remove('hide'),1100)}
