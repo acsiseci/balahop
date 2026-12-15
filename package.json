@@ -1,0 +1,9 @@
+{
+  "name": "minik-oyunlar",
+  "version": "0.1.0",
+  "private": true,
+  "description": "5 yaş ve altı çocuklar için sesli mini oyunlar",
+  "scripts": {
+    "start": "npx --yes serve@14 -l 3000 ."
+  }
+}

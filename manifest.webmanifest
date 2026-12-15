@@ -1,0 +1,12 @@
+{
+  "name": "Minik Oyunlar",
+  "short_name": "Minik Oyunlar",
+  "description": "5 yaş ve altı çocuklar için sesli mini oyunlar",
+  "lang": "tr",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#7a3ff0",
+  "theme_color": "#7a3ff0",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

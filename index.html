@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minik Oyunlar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#7a3ff0">
+</head>
+<body class="home">
+<main id="home">
+  <header>
+    <button class="av" id="hi" aria-label="Pofi ile tanış"></button>
+    <span class="pill"><svg width="36" height="36" viewBox="0 0 48 48"><rect x="4" y="12" width="40" height="26" rx="13" fill="#7a3ff0"/><path d="M16 19v10M11 24h10" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="31" cy="22" r="3" fill="#ffd23f"/><circle cx="36" cy="28" r="3" fill="#ff7a2f"/></svg>Oyunlar</span>
+    <span class="sp"></span>
+    <button class="round" id="snd" aria-label="Sesi aç veya kapat"></button>
+  </header>
+  <h1>Bugün ne oynayalım?</h1>
+  <p class="sub">5 yaş ve altı için sesli mini oyunlar. Yönergeler sesli okunur, okuma bilmek gerekmez; büyük kartlara dokunmak yeterli.</p>
+  <h2>Senin için seçtiklerimiz</h2>
+  <div class="grid" id="g1"></div>
+  <h2>Yakında gelecekler</h2>
+  <div class="grid" id="g2"></div>
+  <p class="note">Örnek prototip. Tüm karakterler ve çizimler bu demo için hazırlandı. Ses için cihazın sesini açın.</p>
+</main>
+
+<section id="game" class="hide">
+  <div id="stage"></div>
+  <div class="top">
+    <button class="back" id="back" aria-label="Ana sayfaya dön"><svg width="34" height="34" viewBox="0 0 40 40"><path d="M24 8L12 20l12 12" stroke="#7a3ff0" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div id="dots"></div>
+    <button class="masc" id="masc" aria-label="Yönergeyi tekrar dinle"></button>
+  </div>
+</section>
+<div id="say" class="hide"></div>
+<div id="win" class="hide">
+  <div class="wbox">
+    <svg class="star" viewBox="0 0 100 100"><path d="M50 6l13 27 29 4-21 20 5 29-26-14-26 14 5-29L8 37l29-4z" fill="#ffd23f" stroke="#ff9f1a" stroke-width="4" stroke-linejoin="round"/><circle cx="40" cy="50" r="4" fill="#2b1a4f"/><circle cx="60" cy="50" r="4" fill="#2b1a4f"/><path d="M42 62q8 7 16 0" stroke="#2b1a4f" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>
+    <b>Aferin!</b>
+    <div class="wbtn">
+      <button id="again" style="background:#ffd23f" aria-label="Tekrar oyna"><svg width="44" height="44" viewBox="0 0 40 40"><path d="M31 20a11 11 0 1 1-4-8.5" stroke="#2b1a4f" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M29 4v10H19" stroke="#2b1a4f" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button id="gohome" style="background:#7a3ff0" aria-label="Ana sayfa"><svg width="44" height="44" viewBox="0 0 40 40"><path d="M6 19L20 7l14 12v14H25v-9h-10v9H6z" fill="#fff"/></svg></button>
+    </div>
+  </div>
+</div>
+<div id="fx"></div>
+
+<script src="js/util.js"></script>
+<script src="js/art.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/home.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/games/cake.js"></script>
+<script src="js/games/balloons.js"></script>
+<script src="js/games/colors.js"></script>
+<script src="js/games/animals.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
