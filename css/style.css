@@ -157,7 +157,7 @@ body.home #say{top:auto;bottom:20px}
 /* Gölgeyi Bul */
 .st-shadow{background:#d6ccff}
 .st-shadow .fruit{box-shadow:0 8px 0 #a796f0}
-.shd{width:min(27vmin,200px);aspect-ratio:1;background:#fff;border-radius:28px;box-shadow:0 7px 0 #a796f0;padding:7%}
-.shd svg{width:100%;filter:brightness(0);opacity:.75;transition:filter .4s,opacity .4s}
-.shd.lit svg{filter:none;opacity:1}
+.shd{width:min(27vmin,200px);aspect-ratio:1;display:grid;place-items:center;background:#fff;border-radius:28px;box-shadow:0 7px 0 #a796f0;padding:7%}
+.shd svg{width:100%;height:auto;opacity:.85}
+.shd.lit svg{opacity:1}
 .wag svg,.loco svg,.fruit svg,.nb svg{width:100%}
