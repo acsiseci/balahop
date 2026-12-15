@@ -38,14 +38,14 @@ STORIES.push({
     ${at(1160,430,1,ring(),'mv glow','--tx:-670px;--ty:250px;--d:2.6s;--t:1.6s')}
     ${spark(1100,380,1,0)}${spark(1240,450,.8,.4)}${spark(500,600,.9,4.2)}`},
   {text:'Keloğlan yüzüğü ovunca kocaman, güler yüzlü bir dev çıkmış: "Emret, ne dilersin?" Keloğlan annesi için ışıl ışıl bir saray dilemiş.',
-   bg:'#c9b8ff',
+   bg:'#c9b8ff',pv:[240,1260],
    draw:()=>`<rect y="740" width="1600" height="160" fill="#9ad97a"/>${cloudS(200,160,.9,5)}
     ${at(260,800,.85,mom())}${at(440,800,1,kel({ring:1,up:1}))}
     ${at(760,800,1,genie(),'pop','--d:1s')}
     ${at(1250,800,.95,palace(),'pop','--d:5.5s')}
     ${spark(1100,400,1.2,5.8)}${spark(1400,330,1,6.1)}${spark(1250,250,1.3,6.4)}${spark(620,560,.8,1)}`},
   {text:'Ama hınzır bir saksağan parlayan yüzüğü görmüş. Kapıp denizin ortasındaki kuleye uçmuş.',
-   bg:'#bfe6ff',
+   bg:'#bfe6ff',pv:[250,1350],
    draw:()=>`${cloudS(400,150,1,2)}<rect y="760" width="1100" height="140" fill="#9ad97a"/>
     ${waves(760,'#5ab0e8',0)}
     ${at(480,790,.8,palace())}${at(1350,800,.75,tower())}
@@ -53,7 +53,7 @@ STORIES.push({
     ${at(0,0,1,magpie({ring:0}),'fly3','--ax:-150px;--ay:150px;--bx:520px;--by:460px;--cx:1330px;--cy:340px;--t:5s')}
     ${at(0,0,1,`<g class="late"><g transform="translate(104 -10) scale(.55)">${ring()}</g></g>`,'fly3','--ax:-150px;--ay:150px;--bx:520px;--by:460px;--cx:1330px;--cy:340px;--t:5s')}`},
   {text:'Keloğlan\'ın kedisi ile köpeği hemen yola çıkmış. Köpek dalgaların üstünde yüzmüş, kedi kuleye tırmanmış. Saksağan uyurken yüzüğü usulca almışlar.',
-   bg:'#9fd8ff',
+   bg:'#9fd8ff',pv:[420,1080],
    draw:()=>`${cloudS(300,140,.9,1)}${at(1250,720,1,tower())}${at(1250,330,.8,magpie({sleep:1}))}
     <text x="1330" y="240" font-size="56" font-weight="800" fill="#fff" font-family="Baloo 2,sans-serif" class="zz">z</text><text x="1370" y="200" font-size="44" font-weight="800" fill="#fff" font-family="Baloo 2,sans-serif" class="zz" style="animation-delay:.8s">z</text>
     ${waves(700,'#5ab0e8',1)}
@@ -61,7 +61,7 @@ STORIES.push({
     ${waves(760,'#3d9be0',0)}
     ${at(1250,300,.6,`<g class="glow">${ring()}</g>`,'mv','--tx:-330px;--ty:330px;--d:6s;--t:1.5s')}`},
   {text:'Yüzük Keloğlan\'a geri dönmüş, herkes çok sevinmiş. Gökten üç elma düşmüş: biri bana, biri sana, biri de bu masalı dinleyen tatlı çocuğa!',
-   bg:'#ffd9ec',
+   bg:'#ffd9ec',pv:[280,1200],
    draw:()=>`<rect y="760" width="1600" height="140" fill="#9ad97a"/>${at(1150,790,.75,palace())}
     ${at(360,800,.9,mom(),'bob')}${at(600,800,1,kel({ring:1,up:1}),'bob')}${at(800,800,.9,cat(),'bob')}${at(980,800,.85,dog(),'bob')}
     ${[[480,800,4],[700,805,5],[890,800,6]].map(([x,y,d])=>at(x,y,.7,apple(),'drop','--d:'+d+'s')).join('')}

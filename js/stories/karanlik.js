@@ -6,11 +6,11 @@
   {text:'Pamuk adında yumuşacık, beyaz bir kuzu varmış. Gündüzleri çimenlerde koşup oynarmış.',bg:'#bfe6ff',
    draw:()=>`${sun(1380,150)}${cloudS(300,160,1,2)}<rect y="660" width="1600" height="240" fill="#8fd16a"/>${[200,420,1200,1450].map(x=>`<circle cx="${x}" cy="700" r="10" fill="#ffd23f"/>`).join('')}
     ${at(800,800,1.3,sheepC(),'mv hop','--fx:-600px;--t:3s')}`},
-  {text:'Ama akşam olup hava kararınca Pamuk korkarmış. Yatağına saklanıp "Karanlıkta canavar var mı?" diye düşünürmüş.',bg:'#2b2a5e',
+  {text:'Ama akşam olup hava kararınca Pamuk korkarmış. Yatağına saklanıp "Karanlıkta canavar var mı?" diye düşünürmüş.',bg:'#2b2a5e',pv:[400,1050],
    draw:()=>`<rect y="720" width="1600" height="180" fill="#3b2a63"/><rect x="1050" y="160" width="300" height="260" rx="20" fill="#1d1c45" stroke="#8a79c9" stroke-width="14"/>
     ${at(700,800,1.2,bed())}${at(620,700,.9,sheepC(),'shake')}
     <text x="820" y="380" font-size="110" fill="#b07cff" font-family="Baloo 2,sans-serif" font-weight="800" class="twk">?</text>`},
-  {text:'Bir gece pencereye Baykuş Bilge konmuş. "Korkma Pamuk," demiş, "gel, sana gecenin sırrını göstereyim."',bg:'#2b2a5e',
+  {text:'Bir gece pencereye Baykuş Bilge konmuş. "Korkma Pamuk," demiş, "gel, sana gecenin sırrını göstereyim."',bg:'#2b2a5e',pv:[400,1050],
    draw:()=>`<rect y="720" width="1600" height="180" fill="#3b2a63"/><rect x="1050" y="160" width="300" height="260" rx="20" fill="#1d1c45" stroke="#8a79c9" stroke-width="14"/>
     ${at(1200,420,1,owl(),'mv','--fx:500px;--fy:-400px;--t:1.8s')}${at(700,800,1.2,bed())}${at(620,700,.9,sheepC())}`},
   {text:'Pamuk dışarı bakmış. Gökyüzünde kocaman, gülümseyen bir Ay varmış. Yıldızlar göz kırpıyor, ateş böcekleri dans ediyormuş.',bg:'#1d2a6b',
