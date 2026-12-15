@@ -17,8 +17,8 @@ const files = {};
 let made = 0;
 const jobs = [
   ...phrases.map(text => ({ text, voice: VOICE.id, settings: SETTINGS })),
-  // masallar kendi sesiyle, biraz daha sakin anlatımla
-  ...stories.flatMap(s => s.texts.map(text => ({ text, voice: s.voice, settings: { stability: 0.55, similarity_boost: 0.8, style: 0.3, use_speaker_boost: true } }))),
+  // masallar kendi sesiyle, canlı ve heyecanlı anlatımla
+  ...stories.flatMap(s => s.texts.map(text => ({ text, voice: s.voice, settings: { stability: 0.3, similarity_boost: 0.8, style: 0.65, use_speaker_boost: true } }))),
 ];
 for (const { text, voice, settings } of jobs) {
   const name = createHash('sha1').update(`${voice}|${MODEL}|${JSON.stringify(settings)}|${text}`).digest('hex').slice(0, 12) + '.mp3';

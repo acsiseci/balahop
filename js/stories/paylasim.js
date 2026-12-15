@@ -1,6 +1,6 @@
 /* Vakvak ve Kırmızı Top: paylaşmak */
 (window.STORIES||(window.STORIES=[])).push({
- id:'paylasim',t:'Vakvak ve Kırmızı Top',voice:'BBDrztZkxBGUtbn7HTXa',
+ id:'paylasim',t:'Vakvak ve Kırmızı Top',voice:'ZKkpIUXwpUO6t4x9lxFq',
  cover:()=>`<svg viewBox="-200 -380 400 400"><rect x="-200" y="-380" width="400" height="400" fill="#bfe6ff"/>${at(-40,0,1.25,duckC())}${at(110,-10,1.1,ball())}</svg>`,
  scenes:[
   {text:"Göl kenarında minik bir ördek yaşarmış. Adı Vakvak'mış. Vakvak'ın kıpkırmızı, zıp zıp zıplayan bir topu varmış.",bg:'#bfe6ff',

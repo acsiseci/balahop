@@ -1,6 +1,6 @@
 /* Pamuk Karanlıktan Korkmuyor: gece ve uyku */
 (window.STORIES||(window.STORIES=[])).push({
- id:'karanlik',t:'Pamuk Karanlıktan Korkmuyor',voice:'BBDrztZkxBGUtbn7HTXa',
+ id:'karanlik',t:'Pamuk Karanlıktan Korkmuyor',voice:'ZKkpIUXwpUO6t4x9lxFq',
  cover:()=>`<svg viewBox="-200 -380 400 400"><rect x="-200" y="-380" width="400" height="400" fill="#2b2a5e"/>${at(110,-280,.6,moon())}${at(-30,10,1.2,sheepC())}</svg>`,
  scenes:[
   {text:'Pamuk adında yumuşacık, beyaz bir kuzu varmış. Gündüzleri çimenlerde koşup oynarmış.',bg:'#bfe6ff',

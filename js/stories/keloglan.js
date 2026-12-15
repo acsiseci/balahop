@@ -3,7 +3,7 @@ const STORIES=window.STORIES||(window.STORIES=[]);
 STORIES.push({
  id:'keloglan',
  t:'Keloğlan ve Sihirli Yüzük',
- voice:'BBDrztZkxBGUtbn7HTXa',
+ voice:'ZKkpIUXwpUO6t4x9lxFq',
  cover:()=>`<svg viewBox="-200 -400 400 400">
   <rect x="-200" y="-400" width="400" height="400" fill="#ffd9a8"/>${at(0,30,1.15,kel({ring:1,up:1}))}${spark(120,-250,.9,0)}${spark(-130,-300,.7,.5)}</svg>`,
  scenes:[

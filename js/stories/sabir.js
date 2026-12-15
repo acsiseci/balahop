@@ -1,6 +1,6 @@
 /* Vıko'nun Çiçeği: sabır */
 (window.STORIES||(window.STORIES=[])).push({
- id:'sabir',t:"Vıko'nun Çiçeği",voice:'BBDrztZkxBGUtbn7HTXa',
+ id:'sabir',t:"Vıko'nun Çiçeği",voice:'ZKkpIUXwpUO6t4x9lxFq',
  cover:()=>`<svg viewBox="-200 -380 400 400"><rect x="-200" y="-380" width="400" height="400" fill="#d9f2c0"/>${at(90,10,.9,flower())}${at(-70,10,1.1,frogC())}</svg>`,
  scenes:[
   {text:'Kurbağa Vıko bir gün yerde minicik bir tohum bulmuş. Hemen toprağa ekmiş.',bg:'#bfe6ff',

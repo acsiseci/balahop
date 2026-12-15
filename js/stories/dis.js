@@ -1,6 +1,6 @@
 /* Bala Dişlerini Fırçalıyor: diş sağlığı */
 (window.STORIES||(window.STORIES=[])).push({
- id:'dis',t:'Bala Dişlerini Fırçalıyor',voice:'BBDrztZkxBGUtbn7HTXa',
+ id:'dis',t:'Bala Dişlerini Fırçalıyor',voice:'ZKkpIUXwpUO6t4x9lxFq',
  cover:()=>`<svg viewBox="-200 -380 400 400"><rect x="-200" y="-380" width="400" height="400" fill="#bfe6ff"/>${at(-20,10,1.3,bala('teeth'))}${at(60,-170,.7,brush())}</svg>`,
  scenes:[
   {text:'Bala şekerlemeleri çok severmiş. Sabah şeker, öğlen şeker, akşam yine şeker yermiş.',bg:'#ffd9ec',
