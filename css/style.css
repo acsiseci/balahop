@@ -150,14 +150,14 @@ body.home #say{top:auto;bottom:20px}
 .st-size{background:#ffd9a8}
 .floor{position:absolute;left:0;right:0;bottom:0;height:24%;background:#f4a86a}
 .szrow{position:absolute;left:0;right:0;bottom:16%;display:flex;justify-content:center;align-items:flex-end;gap:clamp(20px,8vw,90px);padding:0 12px}
-.szb{background:#fff;border-radius:30px;box-shadow:0 7px 0 #e08a4a;padding:3%}
+.szb{background:#fff;border-radius:30px;box-shadow:0 7px 0 #e08a4a;padding:min(2vmin,12px)}
 .szb.b{width:min(42vw,52vh,340px)}
 .szb.k{width:min(18vw,22vh,140px)}
 .szb svg{width:100%}
 /* Gölgeyi Bul */
 .st-shadow{background:#d6ccff}
 .st-shadow .fruit{box-shadow:0 8px 0 #a796f0}
-.shd{width:min(27vmin,200px);aspect-ratio:1;display:grid;place-items:center;background:#fff;border-radius:28px;box-shadow:0 7px 0 #a796f0;padding:7%}
+.shd{width:min(27vmin,200px);aspect-ratio:1;display:grid;place-items:center;background:#fff;border-radius:28px;box-shadow:0 7px 0 #a796f0;padding:min(4vmin,22px)}
 .shd svg{width:100%;height:auto;opacity:.85}
 .shd.lit svg{opacity:1}
 .wag svg,.loco svg,.fruit svg,.nb svg{width:100%}
