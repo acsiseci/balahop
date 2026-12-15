@@ -1,6 +1,6 @@
 // Balahop service worker: uygulamayı çevrimdışı da açar.
 // Dosyalarda değişiklik yaptığında VERSION'ı bir artır.
-const VERSION = 'balahop-v9';
+const VERSION = 'balahop-v10';
 const SHELL = [
   '/', '/index.html', '/css/style.css', '/manifest.webmanifest', '/icon.svg',
   '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png',
@@ -38,6 +38,7 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  if (url.pathname.startsWith('/_vercel/')) return; // istatistik betiği önbelleğe alınmaz
   const ok = url.origin === location.origin || /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
   if (!ok) return;
   const key = req.mode === 'navigate' ? '/index.html' : req;

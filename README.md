@@ -69,6 +69,10 @@ Site telefona uygulama gibi eklenebilir. Android'de "Telefona ekle" düğmesi do
 
 Dosyalarda değişiklik yaptığında `sw.js` içindeki `VERSION` değerini artır. Yoksa ana ekrandan açanlar eski sürümü görmeye devam eder.
 
+## İstatistik
+
+Vercel Web Analytics açık: `index.html` içindeki iki satırlık betik ziyaretçi ve sayfa görüntülenmelerini sayar. Sonuçlar Vercel'de projenin **Analytics** sekmesinde. Çerez kullanmaz.
+
 ## Yeni oyun eklemek
 
 1. `js/games/yeni.js` oluştur, `G.yeni = s => { total = 5; ... }` yaz. İlerlemek için `step()`, bitirmek için `win()`, konuşmak için `say('...')` kullan.
