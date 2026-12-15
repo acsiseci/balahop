@@ -53,5 +53,4 @@ Scriptler sırayla yüklenir ve ortak kapsamı paylaşır; sıra `index.html` i�
 
 ## Yayına alma
 
-- **Vercel:** Repoyu vercel.com'da "Import" et, ayar gerekmez. Her `main` push'u otomatik yayınlanır.
-- **GitHub Pages:** Repo ayarlarında Pages kaynağını "GitHub Actions" yap; `.github/workflows/pages.yml` her push'ta yayınlar.
+Site Vercel'de yayında (balahop.com). `main` dalına yapılan her push otomatik yayınlanır, ayar gerekmez.
