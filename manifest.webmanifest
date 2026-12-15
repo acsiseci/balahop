@@ -1,12 +1,18 @@
 {
-  "name": "Minik Oyunlar",
-  "short_name": "Minik Oyunlar",
+  "id": "/",
+  "name": "Balahop - Minik Oyunlar",
+  "short_name": "Balahop",
   "description": "5 yaş ve altı çocuklar için sesli mini oyunlar",
   "lang": "tr",
-  "start_url": "./",
-  "display": "fullscreen",
+  "start_url": "/?kaynak=uygulama",
+  "scope": "/",
+  "display": "standalone",
   "orientation": "any",
   "background_color": "#7a3ff0",
   "theme_color": "#7a3ff0",
-  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
 }

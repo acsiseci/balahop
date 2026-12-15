@@ -3,14 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Minik Oyunlar</title>
+<title>Balahop - Minik Oyunlar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="theme-color" content="#7a3ff0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Balahop">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>
 <body class="home">
 <main id="home">
@@ -18,6 +23,7 @@
     <button class="av" id="hi" aria-label="Pofi ile tanış"></button>
     <span class="pill"><svg width="36" height="36" viewBox="0 0 48 48"><rect x="4" y="12" width="40" height="26" rx="13" fill="#7a3ff0"/><path d="M16 19v10M11 24h10" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="31" cy="22" r="3" fill="#ffd23f"/><circle cx="36" cy="28" r="3" fill="#ff7a2f"/></svg>Oyunlar</span>
     <span class="sp"></span>
+    <button class="inst" id="inst" aria-label="Telefona ekle"><svg width="26" height="26" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3" stroke="#fff" stroke-width="2.2" fill="none"/><path d="M12 7v7M9 11l3 3 3-3" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Telefona ekle</span></button>
     <button class="round" id="snd" aria-label="Sesi aç veya kapat"></button>
   </header>
   <h1>Bugün ne oynayalım?</h1>
@@ -49,6 +55,20 @@
   </div>
 </div>
 <div id="fx"></div>
+<div id="ibar" class="ibar hide" role="dialog" aria-label="Ana ekrana ekle">
+  <img src="icons/icon-192.png" width="48" height="48" alt="">
+  <span><b>Balahop'u ana ekrana ekle</b>Uygulama gibi açılsın, internetsiz de oynansın.</span>
+  <button id="ibarok" class="ibtn">Ekle</button>
+  <button id="ibarx" class="ix" aria-label="Kapat">×</button>
+</div>
+<div id="instm" class="instm hide" role="dialog" aria-modal="true" aria-labelledby="ititle">
+  <div class="ibox">
+    <button id="iclose" class="ix" aria-label="Kapat">×</button>
+    <img src="icons/icon-192.png" width="72" height="72" alt="" class="ilogo">
+    <h3 id="ititle">Telefona ekle</h3>
+    <div id="ibody"></div>
+  </div>
+</div>
 
 <script src="js/util.js"></script>
 <script src="js/art.js"></script>
@@ -59,6 +79,7 @@
 <script src="js/games/balloons.js"></script>
 <script src="js/games/colors.js"></script>
 <script src="js/games/animals.js"></script>
+<script src="js/install.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

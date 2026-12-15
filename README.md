@@ -39,10 +39,19 @@ js/home.js            Ana sayfa kartları
 js/shell.js           Oyun çerçevesi (ilerleme noktaları, kutlama)
 js/games/*.js         Her oyun ayrı dosyada
 js/main.js            Düğme olayları
-manifest.webmanifest  Tablette "Ana ekrana ekle" için
+js/install.js         "Telefona ekle" düğmesi, Android yükleme ve iPhone yönlendirmesi
+manifest.webmanifest  Uygulama adı, simgeler
+sw.js                 Çevrimdışı çalışma (service worker)
+icons/                Uygulama simgeleri (PNG)
 ```
 
 Scriptler sırayla yüklenir ve ortak kapsamı paylaşır; sıra `index.html` içinde.
+
+## Telefona ekleme (PWA)
+
+Site telefona uygulama gibi eklenebilir. Android'de "Telefona ekle" düğmesi doğrudan yükleme penceresini açar. iPhone ve iPad'de bu pencere olmadığı için Paylaş → Ana Ekrana Ekle adımları gösterilir. Telefonda ilk ziyaretten birkaç saniye sonra altta bir hatırlatma çıkar, kapatılınca bir daha gösterilmez.
+
+Dosyalarda değişiklik yaptığında `sw.js` içindeki `VERSION` değerini artır. Yoksa ana ekrandan açanlar eski sürümü görmeye devam eder.
 
 ## Yeni oyun eklemek
 
@@ -50,6 +59,7 @@ Scriptler sırayla yüklenir ve ortak kapsamı paylaşır; sıra `index.html` i�
 2. `js/art.js` içindeki `art` nesnesine `yeni` adıyla kart görseli ekle.
 3. `js/home.js` içindeki `GAMES` listesine `{id:'yeni', t:'Oyunun adı'}` ekle.
 4. `index.html` içine `<script src="js/games/yeni.js">` satırını `main.js`'ten önce ekle.
+5. Yeni dosyayı `sw.js` içindeki `SHELL` listesine ekle ve `VERSION`'ı artır.
 
 ## Yayına alma
 
