@@ -43,3 +43,10 @@ for (const x of [...AN, ...FR]) P.push(`${x.g} gölgesini bul!`);
 P.push('Evet! Buldun!', 'Bu başka bir gölge. Tekrar bak!');
 
 export default [...new Set(P)];
+
+// masallar: her sahnenin metni, masalın kendi sesiyle
+import { readdirSync } from 'node:fs';
+const ctx = { window: {} };
+const sdir = new URL('../js/stories/', import.meta.url);
+for (const f of readdirSync(sdir)) if (f !== 'chars.js' && f.endsWith('.js')) vm.runInNewContext(readFileSync(new URL(f, sdir), 'utf8'), ctx);
+export const stories = (ctx.window.STORIES || []).map(s => ({ voice: s.voice, texts: s.scenes.map(x => x.text) }));

@@ -3,7 +3,7 @@
 // Var olan dosyalar atlanır; yalnız yeni ya da değişen cümleler üretilir. Anahtar dosyaya yazılmaz.
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync, readdirSync, unlinkSync } from 'node:fs';
-import phrases from './phrases.mjs';
+import phrases, { stories } from './phrases.mjs';
 
 const KEY = process.env.ELEVENLABS_API_KEY;
 if (!KEY) { console.error('ELEVENLABS_API_KEY tanımlı değil'); process.exit(1); }
@@ -15,14 +15,19 @@ mkdirSync(dir, { recursive: true });
 
 const files = {};
 let made = 0;
-for (const text of phrases) {
-  const name = createHash('sha1').update(`${VOICE.id}|${MODEL}|${JSON.stringify(SETTINGS)}|${text}`).digest('hex').slice(0, 12) + '.mp3';
+const jobs = [
+  ...phrases.map(text => ({ text, voice: VOICE.id, settings: SETTINGS })),
+  // masallar kendi sesiyle, biraz daha sakin anlatımla
+  ...stories.flatMap(s => s.texts.map(text => ({ text, voice: s.voice, settings: { stability: 0.55, similarity_boost: 0.8, style: 0.3, use_speaker_boost: true } }))),
+];
+for (const { text, voice, settings } of jobs) {
+  const name = createHash('sha1').update(`${voice}|${MODEL}|${JSON.stringify(settings)}|${text}`).digest('hex').slice(0, 12) + '.mp3';
   files[text] = name;
   if (existsSync(new URL(name, dir))) continue;
-  const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${VOICE.id}?output_format=mp3_44100_64`, {
+  const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voice}?output_format=mp3_44100_64`, {
     method: 'POST',
     headers: { 'xi-api-key': KEY, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ text, model_id: MODEL, voice_settings: SETTINGS }),
+    body: JSON.stringify({ text, model_id: MODEL, voice_settings: settings }),
   });
   if (!r.ok) { console.error(`HATA ${r.status}: ${text}\n${await r.text()}`); process.exit(1); }
   writeFileSync(new URL(name, dir), Buffer.from(await r.arrayBuffer()));

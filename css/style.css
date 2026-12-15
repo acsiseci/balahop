@@ -161,3 +161,64 @@ body.home #say{top:auto;bottom:20px}
 .shd svg{width:100%;height:auto;opacity:.85}
 .shd.lit svg{opacity:1}
 .wag svg,.loco svg,.fruit svg,.nb svg{width:100%}
+
+/* ---------- masallar ---------- */
+.stories{display:flex;gap:18px;overflow-x:auto;padding:4px 4px 8px;scroll-snap-type:x mandatory}
+.sty{flex:none;width:112px;display:grid;justify-items:center;gap:6px;scroll-snap-align:start}
+.sty .ring{width:104px;height:104px;border-radius:50%;padding:5px;background:conic-gradient(#ffd23f,#ff7a2f,#ff4d8d,#b07cff,#ffd23f);display:block}
+.sty.seen .ring{background:#ffffff66}
+.sty .cov{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;border:4px solid var(--p);background:#ffd9a8}
+.sty .cov svg{width:100%;height:100%}
+.stt{font-size:15px;font-weight:700;line-height:1.15;text-align:center}
+.sty:active .ring{transform:scale(.94)}
+body.story .masc{display:none}
+.st-story{background:#000}
+.scene{position:absolute;inset:0;overflow:hidden}
+.scene svg{width:100%;height:100%}
+.sbar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:12px clamp(12px,3vw,28px) max(14px,env(safe-area-inset-bottom));background:linear-gradient(#2b1a4f00,#2b1a4fcc 30%)}
+.cap{flex:1;margin:0;color:#fff;font-weight:700;font-size:clamp(17px,2.6vw,26px);line-height:1.3;text-shadow:0 2px 6px #0008;max-width:900px;margin-inline:auto}
+.sbtn{width:56px;height:56px;border-radius:50%;background:#ffffff33;display:grid;place-items:center;flex:none}
+.sbtn.big{width:72px;height:72px;background:var(--o);box-shadow:0 4px 0 #0003}
+/* sahne animasyonları */
+.mv{animation:mv var(--t,2s) ease-in-out var(--d,0s) both}
+@keyframes mv{from{transform:translate(var(--fx,0px),var(--fy,0px))}to{transform:translate(var(--tx,0px),var(--ty,0px))}}
+.bob{animation:bob .45s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-10px)}}
+.sway,.wave-hi{animation:sway 1.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+.wave-hi{animation-duration:.8s}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.pop{animation:popS .8s cubic-bezier(.3,1.6,.5,1) var(--d,0s) both;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes popS{from{transform:scale(0)}}
+.shake{animation:shk .18s ease-in-out .3s 10 alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes shk{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.shake .lid{animation:lid .6s ease-out 2.1s forwards;transform-box:fill-box;transform-origin:center}
+@keyframes lid{to{transform:translate(-120px,-220px) rotate(-50deg);opacity:0}}
+.rise{animation:riseH 2.2s ease-out var(--d,0s) both}
+@keyframes riseH{from{opacity:0;transform:translateY(40px)}40%{opacity:1}to{opacity:0;transform:translateY(-180px)}}
+.glow,.glowbox{animation:glw .8s ease-in-out infinite alternate}
+@keyframes glw{to{opacity:.7}}
+.twk{animation:twk 1.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes twk{from{transform:scale(.3);opacity:.3}to{transform:scale(1.1);opacity:1}}
+.spin{animation:spn 14s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spn{to{transform:rotate(360deg)}}
+.drift{animation:drift 16s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(140px)}}
+.sea{animation:seaM 3s linear infinite}
+@keyframes seaM{to{transform:translateX(-200px)}}
+.zz{animation:zzz 2s ease-out infinite}
+@keyframes zzz{from{opacity:0;transform:translateY(20px)}50%{opacity:1}to{opacity:0;transform:translateY(-40px)}}
+.flap{animation:flp .22s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:100% 100%}
+@keyframes flp{to{transform:rotate(-30deg)}}
+.wag{animation:flp .3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:100% 100%}
+.fly3{animation:fly3 var(--t,5s) ease-in-out both}
+@keyframes fly3{0%{transform:translate(var(--ax),var(--ay))}45%,55%{transform:translate(var(--bx),var(--by))}100%{transform:translate(var(--cx),var(--cy))}}
+.late{animation:lt var(--t,5s) linear both}
+@keyframes lt{0%,48%{opacity:0}50%,100%{opacity:1}}
+.gone{animation:gn .2s linear var(--d,0s) forwards}
+.fade{animation:gn .3s linear calc(var(--d,0s) + var(--t,1s)) forwards}
+@keyframes gn{to{opacity:0}}
+.drop{animation:drp 1.1s cubic-bezier(.4,0,.6,1.3) var(--d,0s) both}
+@keyframes drp{from{transform:translateY(-800px)}}
+.arm-up{transform-box:fill-box;transform-origin:50% 0;transform:rotate(-160deg)}
+@media(prefers-reduced-motion:reduce){.bob,.sway,.wave-hi,.twk,.spin,.drift,.sea,.zz,.flap,.wag,.glow,.glowbox{animation:none}}
+@media(max-width:430px){header{flex-wrap:nowrap;gap:8px}.pill{font-size:0;gap:0;padding:0 10px}.av,.round,.inst{flex:none}}
