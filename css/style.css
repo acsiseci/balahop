@@ -352,3 +352,5 @@ body.story .masc{display:none}
  .deg{right:auto;left:50%;transform:translateX(-50%);top:24%}
 }
 @media(prefers-reduced-motion:reduce){.slin,.bobw,.bub,.stm,.flk,.dhand{animation:none!important}}
+.hpin.rolling .hi{animation:rollp .6s ease-in-out infinite alternate}
+@keyframes rollp{from{transform:translateX(-28%)}to{transform:translateX(28%)}}

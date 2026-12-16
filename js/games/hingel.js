@@ -77,16 +77,13 @@ G.hingel=s=>{
  function roll(){
   hk.remove();
   const dg=document.createElement('div');dg.className='hdgh hpop';dg.id='dgh';dg.innerHTML=`<svg viewBox="0 0 300 132"><ellipse id="sh" cx="150" cy="74" rx="56" ry="38" fill="${D}" stroke="${DS}" stroke-width="3"/><ellipse id="hl" cx="132" cy="58" rx="18" ry="8" fill="#fff" opacity=".45"/></svg>`;s.appendChild(dg);
-  const pin=mk('hpin slin',svgPin);busy=false;say('Şimdi oklavayı tut, hamurun üstünde ileri geri yuvarla.');
+  const pin=mk('hpin slin',svgPin);busy=false;say('Şimdi oklavayı tut, hamurun üstüne götür.');
   later(()=>{const d=box(dg);dhint(box(pin),{x:d.cx,y:d.cy})},900);
-  let acc=0,lt=0,doneR=false;const sh=$('#sh'),hl=$('#hl');
-  drag(pin,{stay:1,onMove:dx=>{
-   if(doneR)return;const p=box(pin),d=box(dg);
-   if(Math.abs(p.cy-d.cy)>d.h*.6||p.cx<d.x-p.w*.3||p.cx>d.x+d.w+p.w*.3)return;
-   acc+=Math.abs(dx);const k=Math.min(1,acc/(d.w*3.2));
-   sh.setAttribute('rx',56+k*86);sh.setAttribute('ry',38+k*8);sh.setAttribute('cy',74+k*4);hl.setAttribute('opacity',.45*(1-k));
-   const now=Date.now();if(now-lt>160){lt=now;tone(rnd(140,180),.08,'triangle',0,.08)}
-   if(k>=1){doneR=true;pin.onpointermove=pin.onpointerup=null;pin._lock=1;cut(dg,pin)}
+  const sh=$('#sh'),hl=$('#hl');
+  drag(pin,{near:()=>{const p=box(pin),d=box(dg);return Math.abs(p.cy-d.cy)<d.h*.7&&Math.abs(p.cx-d.cx)<d.w*.35},onNear:()=>{
+   busy=true;const d=box(dg);snapTo(pin,d.cx,d.cy,250);pin.classList.add('rolling');
+   const N=40;for(let j=1;j<=N;j++)later(()=>{const k=j/N;sh.setAttribute('rx',56+k*86);sh.setAttribute('ry',38+k*8);sh.setAttribute('cy',74+k*4);hl.setAttribute('opacity',.45*(1-k));if(j%5==0)tone(rnd(140,180),.08,'triangle',0,.08)},300+j*60);
+   later(()=>{pin.classList.remove('rolling');cut(dg,pin)},300+N*60+200);
   }});
  }
  function cut(dg,pin){

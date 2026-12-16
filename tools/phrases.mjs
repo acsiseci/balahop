@@ -53,7 +53,7 @@ for (const i of [0, 2, 3, 5, 6]) P.push(`${COLS[i].n} diş fırçası!`);
 
 // hıngel
 P.push('Hadi hıngel yapalım! Önce bir bardak un. Bardağı tut, kaseye götür.', 'Şimdi bir kaşık tuz. Kaşığı tut, kaseye götür.', 'Şimdi bir yumurta. Yumurtayı tut, kaseye götür.',
-  'Mikser geldi! Mikseri tut, kaseye götür. Hamuru karıştıralım.', 'Hamur oldu! Aferin!', 'Şimdi oklavayı tut, hamurun üstünde ileri geri yuvarla.',
+  'Mikser geldi! Mikseri tut, kaseye götür. Hamuru karıştıralım.', 'Hamur oldu! Aferin!', 'Şimdi oklavayı tut, hamurun üstüne götür.',
   'Yuvarlak hamurlar hazır! Kaşıkla patatesi hamurların üstüne koy.', 'Şimdi hamurlara dokun, üçgen gibi kapatalım.', 'Hepsi kapandı! Şimdi Pişir tuşuna bas.',
   'Hıngeller tencerede! Su ısınıyor.', 'Su kaynadı! Pişirmeyi bitir tuşuna bas.', 'Hıngeller tabakta! Afiyet olsun!');
 

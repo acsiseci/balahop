@@ -1,6 +1,6 @@
 // Balahop service worker: uygulamayı çevrimdışı da açar.
 // Dosyalarda değişiklik yaptığında VERSION'ı bir artır.
-const VERSION = 'balahop-v18';
+const VERSION = 'balahop-v19';
 const SHELL = [
   '/', '/index.html', '/css/style.css', '/manifest.webmanifest', '/icon.svg',
   '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png',
