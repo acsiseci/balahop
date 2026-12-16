@@ -1,11 +1,11 @@
 // Balahop service worker: uygulamayı çevrimdışı da açar.
 // Dosyalarda değişiklik yaptığında VERSION'ı bir artır.
-const VERSION = 'balahop-v22';
+const VERSION = 'balahop-v23';
 const SHELL = [
   '/', '/index.html', '/css/style.css', '/manifest.webmanifest', '/icon.svg',
   '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png',
   '/js/util.js', '/js/art.js', '/js/audio.js', '/js/home.js', '/js/shell.js',
-  '/js/games/dress.js', '/js/games/toothbrush.js', '/js/games/cake.js', '/js/games/hingel.js', '/js/games/kitchen.js', '/js/games/sivas.js', '/vendor/pixi.min.js', '/js/px/engine.js', '/js/px/art.js', '/js/px/hingel.js', '/js/games/balloons.js', '/js/games/colors.js', '/js/games/animals.js',
+  '/js/games/dress.js', '/js/games/toothbrush.js', '/vendor/pixi.min.js', '/js/px/engine.js', '/js/px/art.js', '/js/px/art2.js', '/js/px/kitchen.js', '/js/px/hingel.js', '/js/games/balloons.js', '/js/games/colors.js', '/js/games/animals.js',
   '/js/games/train.js', '/js/games/shapes.js', '/js/games/size.js', '/js/games/shadow.js',
   '/js/stories/chars.js', '/js/stories/keloglan.js', '/js/stories/paylasim.js', '/js/stories/dis.js', '/js/stories/karanlik.js', '/js/stories/sabir.js', '/js/story.js',
   '/js/install.js', '/js/main.js'

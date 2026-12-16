@@ -113,7 +113,9 @@ const PX=(()=>{
   while(!h.stop&&!h.s.destroyed){h.s.x=a.x;h.s.y=a.y;h.s.alpha=0;await P.tween(h.s,{alpha:1},200);if(h.stop)break;await P.tween(h.s,{'scale.y':h.s._bs*.9},150);await P.tween(h.s,{x:b.x,y:b.y},900,'inOutSine');if(h.stop)break;await P.tween(h.s,{alpha:0},300);await P.wait(400)}};
  P.hintTap=async(a)=>{P.unhint();P.last={k:'tap',a};const h={s:handSp()};hint=h;h.s.x=a.x+20;h.s.y=a.y+20;await P.tween(h.s,{alpha:1},200);
   while(!h.stop&&!h.s.destroyed){await P.tween(h.s,{x:a.x,y:a.y},300,'inOutSine');if(h.stop)break;await P.tween(h.s,{x:a.x+20,y:a.y+20},400,'inOutSine')}};
+ /* sahne düzeyinde dokunma: en yakın hedef (isabet testi sorunlarına karşı sağlam) */
+ P.tapAny=(list,fn,r=1)=>{const h=e=>{if(busy)return;const p=P.toWorld(e);let best=null,bd=1e9;list.forEach(s=>{if(s.destroyed||s._f)return;const b=s.getBounds();const sc=P.world.scale.x;const w=b.width/sc,hh=b.height/sc;const d=Math.hypot(p.x-s.x,p.y-s.y);if(Math.abs(p.x-s.x)<w*.5*r+20&&Math.abs(p.y-s.y)<hh*.5*r+20&&d<bd){bd=d;best=s}});if(best)fn(best)};P.app.stage.on('pointertap',h);return()=>P.app&&P.app.stage.off('pointertap',h)};
  /* dokunulabilir */
- P.tap=(s,f)=>{s.eventMode='static';s.cursor='pointer';s.on('pointertap',e=>{if(busy)return;f(e)});return s};
+ P.tap=(s,f)=>{const h=e=>{if(busy||s.destroyed||!P.app)return;const p=e.global,b=s.getBounds();if(p.x>=b.x&&p.x<=b.x+b.width&&p.y>=b.y&&p.y<=b.y+b.height)f(e)};P.app.stage.on('pointertap',h);s.on('destroyed',()=>{if(P.app)P.app.stage.off('pointertap',h)});return s};
  return P;
 })();

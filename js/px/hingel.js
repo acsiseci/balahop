@@ -6,12 +6,12 @@ G.hingel=async s=>{
  const L=port?{bowl:{x:290,y:T+90},bw:470,home:{x:790,y:T-150},ctr:{x:500,y:T+170},mash:{x:780,y:T+430},cells:[[260,T+60],[740,T+60],[260,T+330],[740,T+330]]}
             :{bowl:{x:400,y:T+70},bw:480,home:{x:1260,y:T-30},ctr:{x:760,y:T+100},mash:{x:1390,y:T+170},cells:[[180,T+110],[480,T+140],[780,T+110],[1080,T+140]]};
  const res=P.scale;
- await P.load({room:[PA.room(VW,VH,T,port),VW],hand:[hand,130],b0:[PA.bowl(0),L.bw],b1:[PA.bowl(1),L.bw],b2:[PA.bowl(2),L.bw],b3:[PA.bowl(3),L.bw],b4:[PA.bowl(4),L.bw],bm:[PA.bowl('mix'),L.bw],
+ const RK='room'+(port?'P':'L');await P.load({[RK]:[PA.room(VW,VH,T,port),VW],hand:[hand,130],b0:[PA.bowl(0),L.bw],b1:[PA.bowl(1),L.bw],b2:[PA.bowl(2),L.bw],b3:[PA.bowl(3),L.bw],b4:[PA.bowl(4),L.bw],bm:[PA.bowl('mix'),L.bw],
   cup:[PA.cup,190],salt:[PA.salt,270],egg:[PA.egg,170],eggC:[PA.eggC,170],mixB:[PA.mixB,230],mixW:[PA.mixW,120],pin:[PA.pin,520],ball:[PA.ball,300],sheet:[PA.sheet,port?820:760],
   c0:[PA.circ(0),port?300:260],c1:[PA.circ(1),port?300:260],t0:[PA.tri(0),port?280:240],t1:[PA.tri(1),130],mash:[PA.mash,port?300:280],sp1:[PA.spoon(1),port?300:280],sp0:[PA.spoon(0),port?300:280],blob:[PA.blob,90],yolk:[PA.yolk,50]},res);
  if(!P.app)return;
  const ext=new PIXI.Graphics().rect(-3000,-3000,VW+6000,T+3000).fill(0xffe2c6).rect(-3000,T-26,VW+6000,VH+3000).fill(0xe8946d);P.layers.bg.addChild(ext);ext.zIndex=-1;
- const room=P.sp('room',0,0,{ax:0,ay:0,layer:P.layers.bg});room.zIndex=0;
+ const room=P.sp(RK,0,0,{ax:0,ay:0,layer:P.layers.bg});room.zIndex=0;
  const tag=l=>{const t=$('#tag');if(l){t.textContent=l;t.classList.remove('hide')}else t.classList.add('hide')};
  const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
  /* kase */
@@ -85,7 +85,7 @@ G.hingel=async s=>{
  /* 5) üçgen kapat */
  say('Şimdi hamurlara dokun, üçgen gibi kapatalım.');busy=false;
  await new Promise(ok=>{let n=0;const nx=()=>{const c=cells.find(c=>!c._f);if(c)P.hintTap({x:c.x+20,y:c.y+10})};nx();
-  cells.forEach(c=>P.tap(c,async()=>{if(c._f)return;c._f=1;P.unhint();sfx.tap();const b=c._bs;await P.tween(c,{'scale.y':b*.1,rotation:.3},180,'inCubic');P.swap(c,'t0');c.rotation=0;c.scale.set(c._bs,c._bs*.1);await P.tween(c,{'scale.y':c._bs},500,'outElastic');sfx.pop();P.burst(c.x,c.y,8);n++;if(n<4){say(praise());nx()}else ok()}))});
+  const off=P.tapAny(cells,async c=>{if(c._f)return;c._f=1;P.unhint();sfx.tap();const b=c._bs;await P.tween(c,{'scale.y':b*.1,rotation:.3},180,'inCubic');P.swap(c,'t0');c.rotation=0;c.scale.set(c._bs,c._bs*.1);await P.tween(c,{'scale.y':c._bs},500,'outElastic');sfx.pop();P.burst(c.x,c.y,8);n++;if(n<4){say(praise());nx()}else{off();ok()}})});
  step();say('Hepsi kapandı! Şimdi Pişir tuşuna bas.');
  await new Promise(ok=>{const bt=document.createElement('button');bt.className='hbtn hpop';bt.textContent='Pişir';s.appendChild(bt);hint(bt);bt.onclick=()=>{unhint();bt.remove();sfx.ok();ok()}});
  /* 6) uzaktaki ocakta pişir */
