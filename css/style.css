@@ -283,3 +283,72 @@ body.story .masc{display:none}
 .st-brush{touch-action:none}
 .foam{position:absolute;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid #bfe6ff;pointer-events:none;animation:foam .9s ease-out forwards}
 @keyframes foam{to{transform:translate(var(--x,10px),-60px) scale(1.6);opacity:0}}
+/* Hıngel Yapalım */
+.st-hingel{background:repeating-linear-gradient(90deg,#fff1d9 0 70px,#ffe7c2 70px 140px);touch-action:none}
+.st-hingel.cooking{background:#ffe7c2}
+.hk{position:absolute;left:6%;bottom:16%;width:min(46vmin,360px);z-index:2}
+.hk svg,.hd svg,.hdgh svg,.hmash svg{width:100%;display:block}
+.hk.bnc{animation:bnc .5s}
+.hk.out,.hd.out,.hdgh.out,.hmash.out{transition:opacity .5s,transform .5s;opacity:0;transform:scale(.6)}
+.hd{position:absolute;z-index:3;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.hd.held{cursor:grabbing;filter:none;z-index:6}
+.hd.held .hi{transform:scale(1.08)}
+.hi{transition:transform .35s;transform-origin:50% 50%}
+.hi.tilt{transform:rotate(-78deg)}
+.slin{animation:slin .6s ease-out}
+@keyframes slin{from{transform:translateX(60vw)}}
+.hing{right:9%;bottom:22%;width:min(22vmin,170px)}
+.hing.wide{width:min(32vmin,240px)}
+.hmix{right:8%;bottom:18%;width:min(22vmin,160px)}
+.hmix.mixing .hi{animation:mixj .12s infinite alternate}
+@keyframes mixj{to{transform:rotate(4deg) translateY(3px)}}
+.beat{transform-box:fill-box;transform-origin:50% 0}
+.hmix.mixing .beat{animation:beat .1s infinite alternate}
+@keyframes beat{to{transform:scaleX(.55)}}
+.shk{animation:mixj .15s infinite alternate}
+.dfade{animation:dfade 2.4s forwards}
+@keyframes dfade{from{opacity:0}to{opacity:1}}
+.hfall{position:absolute;z-index:4;border-radius:40%;pointer-events:none;opacity:0;animation:hfall .55s ease-in forwards}
+@keyframes hfall{0%{opacity:1;transform:translateY(0)}90%{opacity:1}100%{opacity:0;transform:translateY(var(--dy))}}
+.hdgh{position:absolute;left:50%;bottom:14%;width:min(70vw,620px);margin-left:max(-35vw,-310px)}
+.hpin{right:3%;bottom:44%;width:min(52vmin,400px)}
+.hcs{position:absolute;left:4%;width:66%;bottom:14%;display:grid;grid-template-columns:repeat(4,1fr);gap:3%;z-index:2}
+.hc{aspect-ratio:1;display:grid;place-items:center;position:relative}
+.hc svg{width:100%}
+.hc.fold svg{transition:transform .25s;transform:scaleY(.4) scaleX(.8)}
+.hpop{animation:popin .45s backwards;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes popin{from{transform:scale(.2);opacity:0}}
+.hmash{position:absolute;right:3%;bottom:12%;width:min(26vmin,200px);z-index:3}
+.hspoon{left:-10%;top:-42%;width:95%}
+.dhand{position:absolute;left:0;top:0;width:min(16vmin,90px);z-index:7;pointer-events:none;animation:dhand 2s ease-in-out infinite}
+@keyframes dhand{0%{transform:translate(var(--x0),var(--y0));opacity:0}12%{transform:translate(var(--x0),var(--y0));opacity:1}72%{transform:translate(var(--x1),var(--y1));opacity:1}100%{transform:translate(var(--x1),var(--y1));opacity:0}}
+.hbtn{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);background:#ff8c1a;color:#fff;font-weight:800;font-size:clamp(24px,4.4vmin,38px);padding:10px 34px;border-radius:999px;box-shadow:0 6px 0 #c85f00;z-index:8;white-space:nowrap}
+.hbtn.hpop{animation:hbtnin .45s backwards}
+@keyframes hbtnin{from{transform:translateX(-50%) scale(.3);opacity:0}}
+.hbtn .hand{right:-26px;bottom:-40px;width:70px}
+.kitchen{position:absolute;left:0;top:70px;width:100%;height:calc(100% - 70px);overflow:visible}
+.hq{transition:transform .6s}
+.bobw{animation:bobw 1.4s ease-in-out infinite alternate}
+@keyframes bobw{to{transform:translateY(5px) rotate(4deg)}}
+.flk{transform-box:fill-box;transform-origin:50% 100%;animation:fl .3s infinite alternate}
+#flm{transition:opacity .4s}
+.bub{opacity:0;animation:bub 1.6s linear infinite}
+.boil .bub{animation-duration:.7s}
+@keyframes bub{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
+.stm{animation:stm 2s ease-in-out infinite;opacity:.7}
+@keyframes stm{from{transform:translateY(10px);opacity:0}50%{opacity:.8}to{transform:translateY(-20px);opacity:0}}
+.deg{position:absolute;right:4%;top:max(90px,14%);background:#fff;color:#3d6bff;font-weight:800;font-size:clamp(34px,7vmin,64px);padding:4px 22px;border-radius:22px;box-shadow:0 6px 0 #d6cfe8;transition:color .3s}
+.deg.hot{color:#ff3b3b}
+@media(orientation:portrait){
+ .st-hingel .table{height:58%}
+ .hk{width:56vw;left:4%;bottom:30%}
+ .hing{right:6%;bottom:48%;width:28vw}.hing.wide{width:40vw}
+ .hmix{right:6%;bottom:46%;width:26vw}
+ .hdgh{width:94vw;margin-left:-47vw;bottom:30%}
+ .hpin{right:4%;bottom:12%;width:64vw}
+ .hcs{left:50%;width:74vw;margin-left:-37vw;bottom:26%;grid-template-columns:repeat(2,1fr);gap:4%}
+ .hmash{right:auto;left:50%;margin-left:-18vw;bottom:3%;width:36vw}
+ .kitchen{top:90px;height:calc(100% - 90px)}
+ .deg{right:auto;left:50%;transform:translateX(-50%);top:24%}
+}
+@media(prefers-reduced-motion:reduce){.slin,.bobw,.bub,.stm,.flk,.dhand{animation:none!important}}
