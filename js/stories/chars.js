@@ -1,7 +1,7 @@
 /* ---------- masal karakterleri ve sahne parçaları (SVG) ---------- */
 /* Her karakter ayakları (0,0) noktasında çizilir; yerleştirmek için at(x,y,s,...) kullan. */
 const SK='#f2c094',INK='#2b1a4f';
-const at=(x,y,s,inner,cls='',sty='')=>`<g transform="translate(${x} ${y}) scale(${s})" style="${sty}">${cls.split(' ').filter(Boolean).reduceRight((a,c)=>`<g class="${c}">${a}</g>`,inner)}</g>`;
+const at=(x,y,s,inner,cls='',sty='')=>`<g transform="translate(${x} ${y}) scale(${s})" style="${sty}"${inner.includes(INK)?' class="pxa"':''}>${cls.split(' ').filter(Boolean).reduceRight((a,c)=>`<g class="${c}">${a}</g>`,inner)}</g>`;
 const shd=(w=60)=>`<ellipse cx="0" cy="0" rx="${w}" ry="12" fill="#0003"/>`;
 const strip=v=>v.replace(/<\/?svg[^>]*>/g,'');
 

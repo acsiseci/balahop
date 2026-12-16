@@ -30,13 +30,16 @@ function speakEnd(t,done,fallback){
 function scene(i){
  const s=SP.s,sc=s.scenes[i];SP.i=i;done=i;dots();
  const box=$('#scene');box.style.background=sc.bg;
- box.innerHTML=`<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">${sc.draw()}</svg>`;fitScene();
+ if(SP.px)PXS.show(s,i).then(ok=>{if(!ok&&SP&&SP.s===s&&SP.i===i){SP.px=false;PXS.stop();PX.stop();svgScene(box,sc)}});
+ else svgScene(box,sc);
  $('#sub').textContent=sc.text;
  if(i===s.scenes.length-1)confetti();
  if(SP.playing)clip(sc.text,()=>later(()=>i+1<s.scenes.length?scene(i+1):storyEnd(),900));
 }
 /* Dikey ekranda: altyazı sahnenin altında ayrı bir panelde; sahne ortadan daha dar bir pencereyle gösterilir, zemini panelin üstüne oturur, üstü gökyüzü rengiyle dolar. */
+function svgScene(box,sc){box.innerHTML=`<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">${sc.draw()}</svg>`;fitScene()}
 function fitScene(){
+ if(SP&&SP.px){PXS.fit();return}
  const box=$('#scene'),svg=box&&box.querySelector('svg');if(!svg)return;
  const w=box.clientWidth,h=box.clientHeight;
  if(h/w<.75){svg.setAttribute('viewBox','0 0 1600 900');svg.setAttribute('preserveAspectRatio','xMidYMid slice');return}
@@ -59,6 +62,7 @@ function openStory(id){
  $('#splay').onclick=()=>{if(SP.playing){SP.playing=false;stopClip();playBtn(false)}else{SP.playing=true;playBtn(true);scene(SP.i>=s.scenes.length?0:SP.i)}};
  $('#sprev').onclick=()=>{stopClip();scene(Math.max(0,SP.i-1))};
  $('#snext').onclick=()=>{stopClip();if(SP.i+1<s.scenes.length)scene(SP.i+1);else storyEnd()};
- scene(0);window.scrollTo(0,0);
+ if(typeof PXS!=='undefined')PXS.start($('#scene')).then(ok=>{if(SP&&SP.s===s){SP.px=ok;scene(0)}});else scene(0);
+ window.scrollTo(0,0);
 }
-function closeStory(){if(SP){stopClip();SP=null}document.body.classList.remove('story');renderStoryStrip()}
+function closeStory(){if(SP){stopClip();SP=null}if(typeof PXS!=='undefined')PXS.stop();document.body.classList.remove('story');renderStoryStrip()}
