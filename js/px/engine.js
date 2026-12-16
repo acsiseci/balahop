@@ -49,7 +49,7 @@ const PX=(()=>{
  const getp=(o,p)=>p.split('.').reduce((a,k)=>a[k],o);
  const setp=(o,p,v)=>{const ks=p.split('.');const l=ks.pop();ks.reduce((a,k)=>a[k],o)[l]=v};
  P.tween=(o,props,ms=400,ease='outCubic')=>new Promise(r=>{
-  const from={};for(const k in props)from[k]=getp(o,k);let t=0;const E=EASE[ease]||ease;
+  if(o.destroyed)return r();const from={};for(const k in props)from[k]=getp(o,k);let t=0;const E=EASE[ease]||ease;
   const f=dt=>{if(o.destroyed){P.ticks.delete(f);return r()}t+=dt;const p=Math.min(1,t/ms),e=E(p);for(const k in props)setp(o,k,from[k]+(props[k]-from[k])*e);if(p>=1){P.ticks.delete(f);r()}};P.ticks.add(f);
  });
  /* bezier yay uçuşu */
