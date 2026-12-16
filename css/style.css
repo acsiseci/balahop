@@ -380,3 +380,6 @@ body.story .masc{display:none}
 .kf.flip .kfi{animation:kflip .4s}
 @keyframes kflip{50%{transform:translateY(-14px) scaleY(-1)}}
 @media(orientation:portrait){.kboard{width:92vw;margin-left:-46vw;bottom:24%}.kplate{bottom:20%;width:96vw;margin-left:-48vw}.kspoon{right:10%;bottom:46%;width:16vw}}
+/* PixiJS tuvali */
+#stage .pxc{position:absolute;inset:0;width:100%;height:100%;z-index:0;touch-action:none;display:block}
+.st-hingel{background:#ffe2c6}
