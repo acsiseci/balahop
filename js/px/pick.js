@@ -3,7 +3,7 @@ PA.meadow=(W,H,o={})=>{const g=o.g||H*.72,sky1=o.s1||'#8fd8ff',sky2=o.s2||'#e6f7
  const cl=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#fff"><ellipse cx="0" cy="0" rx="70" ry="30"/><ellipse cx="-34" cy="8" rx="40" ry="24"/><ellipse cx="30" cy="-14" rx="44" ry="34"/><ellipse cx="44" cy="10" rx="40" ry="22"/></g>`;
  let fl='';for(let i=0;i<26;i++){const x=(i*137)%W,y=g+40+((i*71)%(H-g-60));const c=['#ff8fb5','#ffd23f','#ffffff','#b07cff'][i%4];fl+=`<g transform="translate(${x} ${y})">${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-9" rx="6" ry="9" fill="${c}" transform="rotate(${a})"/>`).join('')}<circle r="5" fill="#ffb020"/></g>`}
  return `<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky1}"/><stop offset="1" stop-color="${sky2}"/></linearGradient><linearGradient id="hl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${h1}"/><stop offset="1" stop-color="${h2}"/></linearGradient></defs>
- <rect width="${W}" height="${H}" fill="url(#sk)"/><g transform="translate(${W*.86} ${H*.16})"><circle r="90" fill="#ffe066" opacity=".35"/><circle r="64" fill="#ffd23f"/>${PA.face(0,8,1.8)}</g>${cl(W*.18,H*.16,1)}${cl(W*.55,H*.1,.7)}
+ <rect width="${W}" height="${H}" fill="url(#sk)"/>${o.nosun?'':`<g transform="translate(${W*.86} ${H*.16})"><circle r="90" fill="#ffe066" opacity=".35"/><circle r="64" fill="#ffd23f"/>${PA.face(0,8,1.8)}</g>`}${cl(W*.18,H*.16,1)}${cl(W*.55,H*.1,.7)}
  <path d="M0 ${g-30}q${W*.25}-90 ${W*.5}-20t${W*.5}-40V${H}H0z" fill="#b6e38f"/><path d="M0 ${g}q${W*.3}-60 ${W*.6}0t${W*.4}-10V${H}H0z" fill="url(#hl)"/>${o.rail?'':fl}${o.extra||''}</svg>`};
 const cutefy=svg=>svg.replace(/<\/svg>$/,`${PA.face(50,58,.75)}</svg>`);
 
