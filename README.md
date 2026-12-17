@@ -7,6 +7,7 @@
 | Oyun | Ne öğretir | Dosya |
 |---|---|---|
 | Pasta Yapalım | Sıra takip etme, sayma (1 bardak, 2 yumurta) | `js/games/cake.js` |
+| Çiçek Yetiştirelim | Bitki büyütme: toprağı kaz, tohum ek, sula, güneş, ot ayıkla, çiçek açsın | `js/px/plant.js` |
 | Balon Patlat | 1'den 10'a sayma | `js/games/balloons.js` |
 | Renkli Sepetler | Renkler, meyve adları | `js/games/colors.js` |
 | Hayvanları Bul | Hayvan adları ve sesleri | `js/games/animals.js` |

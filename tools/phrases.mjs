@@ -57,6 +57,22 @@ P.push('Hadi hıngel yapalım! Önce bir bardak un. Bardağı tut, kaseye götü
   'Yuvarlak hamurlar hazır! Kaşıkla patatesi hamurların üstüne koy.', 'Şimdi hamurlara dokun, üçgen gibi kapatalım.', 'Hepsi kapandı! Şimdi Pişir tuşuna bas.',
   'Hıngeller tencerede! Su ısınıyor.', 'Su kaynadı! Pişirmeyi bitir tuşuna bas.', 'Hıngeller tabakta! Afiyet olsun!');
 
+// çiçek yetiştirelim
+P.push('Hadi bir çiçek yetiştirelim! Önce küreği tut, toprağı kaz.',
+  'Bir çukur açtık! Şimdi bir tohum paketi seç, çukura götür.',
+  'Tohumu çukura ektik! Şimdi toprağa dokun, tohumun üstünü ört.',
+  'Tohum toprağın altında uyuyor. Sulama kabını tut, toprağın üstüne götür.',
+  'Bak! Minik bir filiz çıktı!',
+  'Filizin güneşe ihtiyacı var. Bulutlara dokun, güneş açsın.',
+  'Güneş açtı! Fidanımız büyüyor.',
+  'Çiçeğin yanında yabani otlar çıkmış. Otlara dokun, hepsini çek.',
+  'Tertemiz oldu! Ama fidanımız susadı, boynu büküldü. Hadi yine sulayalım.',
+  'Sulama kabını tut, toprağın üstüne götür.',
+  'Bir tomurcuk çıktı! Tomurcuğa dokun, çiçek açsın.',
+  'Çiçeğimiz açtı! Ne kadar güzel! Hadi çiçeği kokla, ona dokun.',
+  'Mis gibi kokuyor! Bak, kelebek ve arı da geldi.',
+  'Aferin! Bu güzel çiçeği sen yetiştirdin!');
+
 // sivas mutfağı
 P.push('Hadi madımak yemeği yapalım! Önce madımak otlarını doğrayalım. Tahtaya dokun.',
   'Madımaklar doğrandı!',

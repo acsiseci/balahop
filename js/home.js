@@ -1,6 +1,7 @@
 /* ---------- home ---------- */
 const GAMES=[
  {id:'hingel',t:'Hıngel Yapalım'},
+ {id:'plant',t:'Çiçek Yetiştirelim'},
  {id:'dress',t:'Giydir Beni'},
  {id:'brush',t:'Dişleri Fırçala'},
  {id:'cake',t:'Pasta Yapalım'},
