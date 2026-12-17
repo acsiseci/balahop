@@ -103,6 +103,34 @@ P.push('Hadi madımak yemeği yapalım! Önce madımak otlarını doğrayalım. 
   'Sivas köftesi hazır! Yanında domates ve biber var. Afiyet olsun!',
   'Divriği pilavı hazır! Afiyet olsun!',
   'Kalburabastı hazır! Afiyet olsun!');
+// köpeğim karabaş
+P.push(
+  'Bu Karabaş, minik bir Kangal yavrusu! Karnı acıkmış. Mama paketini tut, mama kabına götür.',
+  'Ham ham! Karabaş mamasını yiyor.',
+  'Şimdi su verelim. Sürahiyi tut, su kabına götür.',
+  'Şap şap! Karabaş su içiyor.',
+  'Karnı doydu! Şimdi banyo zamanı.',
+  'Karabaş çamurlanmış! Süngeri tut, çamurların üstünde gezdir.',
+  'Köpük köpük oldu! Şimdi duşu tut, köpükleri durula.',
+  'Pırıl pırıl! Şimdi havluya dokun, kurulayalım.',
+  'Silkelen Karabaş! Tertemiz oldun.',
+  "Şimdi veterinere gidiyoruz. Karabaş'ı muayene edelim!",
+  "Önce kalbini dinleyelim. Stetoskobu tut, Karabaş'ın göğsüne götür.",
+  'Küt küt! Kalbi çok güzel atıyor.',
+  "Şimdi aşı zamanı. Aşı köpekleri hastalıklardan korur. Aşıyı tut, Karabaş'ın sırtına götür.",
+  'Aşı oldu! Karabaş çok cesur. Bir yara bandı yapıştırdık.',
+  'Şimdi şurubunu içsin. Kaşığı tut, ağzına götür.',
+  'Şurubunu içti! Karabaş sapasağlam.',
+  "Hadi parka gidelim! Önce tasmayı tut, Karabaş'ın boynuna tak.",
+  'Tasma takıldı! Yürümek için ekrana basılı tut.',
+  'Yürümek için ekrana basılı tut.',
+  'Karabaş kakasını yaptı. Poşeti tut, kakanın üstüne götür.',
+  'Aferin! Parkı temiz tuttuk. Hadi yürümeye devam!',
+  'Bir top buldu! Topa dokun, uzağa at.',
+  'Getir Karabaş, getir!',
+  'Topu getirdi! Hadi yürümeye devam.',
+  'Eve geldik! Karabaş çok yoruldu. Elini üstünde gezdir, onu sev.',
+  'Karabaş seni çok seviyor! İyi uykular Karabaş.');
 
 export default [...new Set(P)];
 
